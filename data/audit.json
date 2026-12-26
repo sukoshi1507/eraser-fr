@@ -1,0 +1,1756 @@
+{
+  "33across": {
+    "status": "Remplacé",
+    "note": "Portail public de gestion des préférences publicitaires. Le PDF est bloqué.",
+    "url": "https://udp.33across.com/udp_opt_out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.33across.com/wp-content/uploads/2020/04/33Across-CCPA-Notice-Collection-Policy_US.pdf",
+        "http": "403",
+        "final": "https://www.33across.com/wp-content/uploads/2020/04/33Across-CCPA-Notice-Collection-Policy_US.pdf"
+      },
+      {
+        "url": "https://udp.33across.com/udp_opt_out",
+        "http": "200",
+        "final": "https://udp.33across.com/udp_opt_out"
+      }
+    ]
+  },
+  "6sense-insights": {
+    "status": "Conservé",
+    "note": "Les deux pages sont déclarées par 6sense. Le centre de confidentialité est le point de départ. Le navigateur a rencontré un contrôle de sécurité sur les deux pages.",
+    "url": "https://6sense.com/privacy-center/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://6sense.com/privacy-center/",
+        "http": "403",
+        "final": "https://6sense.com/privacy-center/",
+        "browser": "403"
+      },
+      {
+        "url": "https://6sense.com/privacy-policy/",
+        "http": "403",
+        "final": "https://6sense.com/privacy-policy/",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Référence officielle",
+      "registry": "1065",
+      "contact": "privacy@6sense.com",
+      "fallback": "https://6sense.com/privacy-policy/",
+      "extra": [
+        {
+          "url": "https://6sense.com/privacy-center/opt-out/",
+          "http": "403"
+        },
+        {
+          "url": "https://trust.6sense.com/",
+          "http": "200"
+        }
+      ]
+    }
+  },
+  "anchor-computer": {
+    "status": "Conservé",
+    "note": "La politique officielle cite le lien initial. Deux tentatives ont expiré sur chaque chemin.",
+    "url": "https://ecom2.anchorcomputer.com/privacyrequest",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://ecom2.anchorcomputer.com/privacyrequest",
+        "http": "Délai dépassé",
+        "final": ""
+      },
+      {
+        "url": "https://ecom2.anchorcomputer.com/ccpa",
+        "http": "Délai dépassé",
+        "final": ""
+      }
+    ],
+    "evidence": "https://www.anchorcomputer.com/privacy-policy/"
+  },
+  "accurate-append": {
+    "status": "Remplacé",
+    "note": "Adresse publiée par Accurate Append en minuscules. Accès automatisé refusé sur les trois variantes.",
+    "url": "https://clients.accurateappend.com/public/optout/capture",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://clients.accurateappend.com/Public/OptOut",
+        "http": "403",
+        "final": "https://clients.accurateappend.com/Public/OptOut"
+      },
+      {
+        "url": "https://clients.accurateappend.com/Public/OptOut/Capture",
+        "http": "403",
+        "final": "https://clients.accurateappend.com/Public/OptOut/Capture"
+      }
+    ],
+    "evidence": "https://accurateappend.com/privacy-policy/"
+  },
+  "addresses": {
+    "status": "Remplacé",
+    "note": "Intelius déclare ce domaine. Le portail PeopleConnect couvre Intelius et permet de masquer des rapports. La couverture de cette marque et des résultats par adresse ou téléphone reste à confirmer.",
+    "url": "https://suppression.peopleconnect.us/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.addresses.com/optout.php",
+        "http": "403",
+        "final": "https://www.addresses.com/optout.php",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.intelius.com/privacy-center",
+        "http": "403",
+        "final": "https://www.intelius.com/privacy-center",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://peopleconnect.us/people-search/",
+    "review": {
+      "result": "Portail du groupe",
+      "registry": "1242",
+      "contact": "legal@intelius.com",
+      "fallback": "https://www.intelius.com/privacy-center",
+      "extra": [
+        {
+          "url": "https://peopleconnect.us/people-search/",
+          "http": "200"
+        },
+        {
+          "url": "https://suppression.peopleconnect.us/login",
+          "http": "200"
+        }
+      ]
+    }
+  },
+  "advancedbackgroundchecks": {
+    "status": "À revoir",
+    "note": "Les deux variantes sont bloquées et aboutissent à des chemins distincts. Le contact de Mississippi Tornado Alley est commun aux quatre sites. Préciser le domaine concerné. Le formulaire de retrait reste à vérifier.",
+    "url": "https://www.advancedbackgroundchecks.com/removal",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.advancedbackgroundchecks.com/removal",
+        "http": "403",
+        "final": "https://www.advancedbackgroundchecks.com/removal",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.advancedbackgroundchecks.com/opt-out",
+        "http": "301 → 403",
+        "final": "https://privacy.advancedbackgroundchecks.com/optout",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Non résolu",
+      "registry": "1366",
+      "contact": "privacy@mtalley.zendesk.com",
+      "fallback": "https://www.advancedbackgroundchecks.com/privacy",
+      "extra": [
+        {
+          "url": "https://www.advancedbackgroundchecks.com/privacy",
+          "http": "403"
+        },
+        {
+          "url": "https://mtalley.zendesk.com/hc/en-us/requests/new",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "alliant-cooperative-data-solutions": {
+    "status": "Conservé",
+    "note": "La politique officielle renvoie au formulaire OneTrust proposé.",
+    "url": "https://alliantinsight.com/data-services-and-website-privacy-policy/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://alliantinsight.com/data-services-and-website-privacy-policy/",
+        "http": "200",
+        "final": "https://alliantinsight.com/data-services-and-website-privacy-policy/"
+      },
+      {
+        "url": "https://privacyportal-cdn.onetrust.com/dsarwebform/591ac1c1-3a1e-496f-9e43-ff4afb5fef85/2b52262e-8ada-4725-b86e-e4b960336f96.html",
+        "http": "200",
+        "final": "https://privacyportal-cdn.onetrust.com/dsarwebform/591ac1c1-3a1e-496f-9e43-ff4afb5fef85/2b52262e-8ada-4725-b86e-e4b960336f96.html"
+      }
+    ]
+  },
+  "anteriad": {
+    "status": "Remplacé",
+    "note": "Le portail officiel est accessible. Le désabonnement des messages marketing ne suffit pas pour demander un effacement.",
+    "url": "https://anteriad.com/privacy-portal",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://privacyportal.onetrust.com/webform/e32c5e49-85c5-4969-bfa8-8cde49952e1f/6034339d-69de-41fc-829f-7b8b51d9fabe",
+        "http": "200",
+        "final": "https://privacyportal.onetrust.com/webform/e32c5e49-85c5-4969-bfa8-8cde49952e1f/6034339d-69de-41fc-829f-7b8b51d9fabe"
+      },
+      {
+        "url": "https://info.anteriad.com/marketing-data-unsubscribe-page",
+        "http": "301 → 200",
+        "final": "https://info.anteriad.com/unsubscribe"
+      }
+    ],
+    "evidence": "https://www.anteriad.com/privacy-policy/"
+  },
+  "bdo-usa-llp": {
+    "status": "Conservé",
+    "note": "Le formulaire BDO est accessible. L’autre URL mène à une politique générale.",
+    "url": "https://www.bdo.com/do-not-sell-my-personal-information",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.bdo.com/do-not-sell-my-personal-information",
+        "http": "200",
+        "final": "https://www.bdo.com/do-not-sell-my-personal-information"
+      },
+      {
+        "url": "https://www.bdo.com/consumer-request-form",
+        "http": "301 → 200",
+        "final": "https://www.bdo.com/privacy-policy"
+      }
+    ]
+  },
+  "blue-action": {
+    "status": "À revoir",
+    "note": "Le premier formulaire affiche une erreur. La seconde adresse et la page déclarée renvoient 404. Le certificat de l’ancien portail est invalide. Demander une procédure actuelle au contact déclaré avant de transmettre des données.",
+    "url": "",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://my.datasubject.com/16CV6iU2K7qFU3Poy/33263",
+        "http": "200",
+        "final": "https://my.datasubject.com/16CV6iU2K7qFU3Poy/33263",
+        "browser": "200"
+      },
+      {
+        "url": "https://request.blueaction.io/",
+        "http": "404",
+        "final": "https://request.blueaction.io/",
+        "browser": "404"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Non résolu",
+      "registry": "1478",
+      "contact": "info@blueaction.io",
+      "fallback": "",
+      "extra": [
+        {
+          "url": "https://blueaction.io/do-not-sell/",
+          "http": "404"
+        },
+        {
+          "url": "https://blueaction.io/privacy/",
+          "http": "404"
+        },
+        {
+          "url": "https://blueaction.io/contact/",
+          "http": "404"
+        },
+        {
+          "url": "https://blueaction.privacyrun.com/form",
+          "http": "Certificat invalide"
+        }
+      ]
+    }
+  },
+  "censia": {
+    "status": "Conservé",
+    "note": "Politique Censia accessible. Vérifier le formulaire externe depuis cette page.",
+    "url": "https://www.censia.com/privacy-policy/#your-rights-and-choices",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.censia.com/privacy-policy/#your-rights-and-choices",
+        "http": "200",
+        "final": "https://www.censia.com/privacy-policy/#your-rights-and-choices"
+      },
+      {
+        "url": "https://docs.google.com/forms/d/1VhF33VAQG4AmUqBWf7e3m8fw17h9ek64EtQXnuuBQcA/viewform",
+        "http": "301 → 200",
+        "final": "https://docs.google.com/forms/d/e/1FAIpQLScUgnaMXFrJ_U9CpxRgCPOrb7SfAkYOFTyxdkBDyBCRoH8bzw/viewform"
+      }
+    ]
+  },
+  "truth-now": {
+    "status": "Remplacé",
+    "note": "Le point final du premier chemin mène à une page vide. La seconde page permet de choisir le retrait de fiche.",
+    "url": "https://www.checksecrets.com/api/helper/optOutLight/search",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.checksecrets.com/optOut/name/landing.",
+        "http": "200",
+        "final": "https://www.checksecrets.com/optOut/name/landing."
+      },
+      {
+        "url": "https://www.checksecrets.com/api/helper/optOutLight/search",
+        "http": "200",
+        "final": "https://www.checksecrets.com/api/helper/optOutLight/search"
+      }
+    ]
+  },
+  "civis-analytics": {
+    "status": "Conservé",
+    "note": "Politique officielle et formulaire Civis accessibles. Partir de la politique.",
+    "url": "https://www.civisanalytics.com/privacy-policy/#ccpa",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.civisanalytics.com/privacy-policy/#ccpa",
+        "http": "301 → 200",
+        "final": "https://www.civisanalytics.com/legal-pages/privacy-policy"
+      },
+      {
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSfvUYww9wEK9Y4F6VY3nQtm0bBS8QTdcDthet6WAKDYqnnwHA/viewform",
+        "http": "200",
+        "final": "https://docs.google.com/forms/d/e/1FAIpQLSfvUYww9wEK9Y4F6VY3nQtm0bBS8QTdcDthet6WAKDYqnnwHA/viewform"
+      }
+    ]
+  },
+  "claritas": {
+    "status": "Conservé",
+    "note": "La page de contact lie le formulaire sans extension. Contenu dynamique.",
+    "url": "https://privacyportal.onetrust.com/webform/68582716-6ce4-4f6e-bf08-78371b5f3292/6c7dc52d-0e2b-481f-9256-0755179e3783",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://privacyportal.onetrust.com/webform/68582716-6ce4-4f6e-bf08-78371b5f3292/6c7dc52d-0e2b-481f-9256-0755179e3783",
+        "http": "200",
+        "final": "https://privacyportal.onetrust.com/webform/68582716-6ce4-4f6e-bf08-78371b5f3292/6c7dc52d-0e2b-481f-9256-0755179e3783"
+      },
+      {
+        "url": "https://privacyportal.onetrust.com/webform/68582716-6ce4-4f6e-bf08-78371b5f3292/6c7dc52d-0e2b-481f-9256-0755179e3783.html",
+        "http": "200",
+        "final": "https://privacyportal.onetrust.com/webform/68582716-6ce4-4f6e-bf08-78371b5f3292/6c7dc52d-0e2b-481f-9256-0755179e3783.html"
+      }
+    ],
+    "evidence": "https://claritas.com/contact/"
+  },
+  "clay-labs": {
+    "status": "Remplacé",
+    "note": "Clay référence cette application pour les demandes de confidentialité. Formulaire dynamique.",
+    "url": "https://app.clay.com/privacy/request",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSeAsU1U-AJfhqzDx6-6eVcyQ_kBD1J9cw1y0huQiS-HCkRf0Q/viewform?usp=send_form",
+        "http": "302 → 200",
+        "final": "https://docs.google.com/forms/d/e/1FAIpQLSeAsU1U-AJfhqzDx6-6eVcyQ_kBD1J9cw1y0huQiS-HCkRf0Q/closedform"
+      },
+      {
+        "url": "https://app.clay.com/privacy/request",
+        "http": "200",
+        "final": "https://app.clay.com/privacy/request"
+      }
+    ],
+    "evidence": "https://www.clay.com/privacy"
+  },
+  "apihub": {
+    "status": "Conservé",
+    "note": "La page Clearbit décrit la demande de retrait. Le portail DataGrail exige JavaScript.",
+    "url": "https://www.clearbit.com/ccpa-opt-out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.clearbit.com/ccpa-opt-out",
+        "http": "301 → 200",
+        "final": "https://clearbit.com/ccpa-opt-out"
+      },
+      {
+        "url": "https://preferences.clearbit.com/privacy",
+        "http": "301 → 200",
+        "final": "https://preferences.clearbit.com/"
+      }
+    ]
+  },
+  "cognism": {
+    "status": "Équivalents",
+    "note": "Les deux adresses conduisent au même centre Cognism. Formulaire dynamique.",
+    "url": "https://cognism.privacy.saymine.io/cognism",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://cognism.privacy.saymine.io/cognism",
+        "http": "200",
+        "final": "https://cognism.privacy.saymine.io/cognism"
+      },
+      {
+        "url": "https://www.cognism.com/data-opt-out",
+        "http": "301 → 200",
+        "final": "https://cognism.privacy.saymine.io/cognism"
+      }
+    ]
+  },
+  "connected-investors": {
+    "status": "Conservé",
+    "note": "Le formulaire ServiceFirst identifie Connected Investors et permet de refuser la vente et le partage. L’autre adresse refuse l’accès malgré une réponse HTTP 200.",
+    "url": "https://firstam.service-now.com/x_farf2_dp_request_ci_opt_out.do?sysparm_id=6d6e7e8edb3e3158665f182813961985",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://firstam.service-now.com/x_farf2_dp_request_ci_opt_out.do?sysparm_id=6d6e7e8edb3e3158665f182813961985",
+        "http": "200",
+        "final": "https://firstam.service-now.com/x_farf2_dp_request_ci_opt_out.do?sysparm_id=6d6e7e8edb3e3158665f182813961985",
+        "browser": "200"
+      },
+      {
+        "url": "https://firstam.service-now.com/x_farf2_dp_request_fa_connected_investor.do?sysparm_id=6d6e7e8edb3e3158665f182813961985",
+        "http": "200",
+        "final": "https://firstam.service-now.com/x_farf2_dp_request_fa_connected_investor.do?sysparm_id=6d6e7e8edb3e3158665f182813961985",
+        "browser": "200"
+      }
+    ],
+    "evidence": "https://connectedinvestors.com/privacy-policy",
+    "review": {
+      "result": "Formulaire affiché",
+      "registry": "1328",
+      "contact": "dataprivacy@connectedinvestors.com",
+      "fallback": "",
+      "extra": [
+        {
+          "url": "https://connectedinvestors.com/privacy-policy",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "datadelivers": {
+    "status": "Remplacé",
+    "note": "Le lien de désabonnement est en erreur 404. Page de non-vente et de non-partage disponible.",
+    "url": "https://datadelivers.com/do-not-sell-or-share-personal-information",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://datadelivers.com/unsubscribe/",
+        "http": "404",
+        "final": "https://datadelivers.com/unsubscribe/"
+      },
+      {
+        "url": "https://datadelivers.com/do-not-sell-or-share-personal-information",
+        "http": "301 → 200",
+        "final": "https://datadelivers.com/do-not-sell-or-share-personal-information/"
+      }
+    ]
+  },
+  "dt-client-services": {
+    "status": "Remplacé",
+    "note": "Le premier lien mène à la politique générale qui renvoie à la page de choix.",
+    "url": "https://thedatatrust.com/your-privacy-choices/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://thedatatrust.com/do-not-sell-my-personal-information/",
+        "http": "301 → 200",
+        "final": "https://thedatatrust.com/privacy-policy/"
+      },
+      {
+        "url": "https://thedatatrust.com/your-privacy-choices/",
+        "http": "200",
+        "final": "https://thedatatrust.com/your-privacy-choices/"
+      }
+    ]
+  },
+  "datanyze": {
+    "status": "Conservé",
+    "note": "Datanyze redirige vers ZoomInfo. La demande directe est bloquée.",
+    "url": "https://www.datanyze.com/privacy-center",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.datanyze.com/privacy-center",
+        "http": "301 → 200",
+        "final": "https://www.zoominfo.com/trust-center/your-privacy"
+      },
+      {
+        "url": "https://www.datanyze.com/privacy-center/request-removal",
+        "http": "301 → 403",
+        "final": "https://privacyrequest.zoominfo.com/remove/verify?origin=datanyze"
+      }
+    ]
+  },
+  "decisionlinks": {
+    "status": "Conservé",
+    "note": "Le formulaire d’opposition est distinct des réglages de confidentialité.",
+    "url": "https://www.decisionlinks.com/opt-out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.decisionlinks.com/opt-out",
+        "http": "301 → 200",
+        "final": "https://www.decisionlinks.com/legal-pages/opt-out"
+      },
+      {
+        "url": "https://www.decisionlinks.com/legal-pages/your-privacy-choices",
+        "http": "200",
+        "final": "https://www.decisionlinks.com/legal-pages/your-privacy-choices"
+      }
+    ]
+  },
+  "digital-media-solutions": {
+    "status": "Remplacé",
+    "note": "Le formulaire OneTrust affiche DMS et le même contact consommateurs que la politique officielle. Le chargement de DMSUnsub est resté non concluant. Éviter la boîte fiscale de la fiche.",
+    "url": "https://dms-privacy.my.onetrust.com/webform/506f8b15-11ff-4f18-95fa-48ff903e623f/4268d0f0-bd98-4afb-b33a-a7a922ae182a",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://dmsunsub.io/",
+        "http": "403",
+        "final": "https://dmsunsub.io/",
+        "browser": "Chargement non concluant"
+      },
+      {
+        "url": "https://dms-privacy.my.onetrust.com/webform/506f8b15-11ff-4f18-95fa-48ff903e623f/4268d0f0-bd98-4afb-b33a-a7a922ae182a",
+        "http": "200",
+        "final": "https://dms-privacy.my.onetrust.com/webform/506f8b15-11ff-4f18-95fa-48ff903e623f/4268d0f0-bd98-4afb-b33a-a7a922ae182a",
+        "browser": "200"
+      }
+    ],
+    "evidence": "https://digitalmediasolutions.com/privacy-policy",
+    "review": {
+      "result": "Formulaire affiché",
+      "registry": "1220",
+      "contact": "ConsumerInquiries@dmsgroup.com",
+      "fallback": "",
+      "extra": [
+        {
+          "url": "https://digitalmediasolutions.com/privacy-policy",
+          "http": "200"
+        }
+      ]
+    }
+  },
+  "dun-bradstreet": {
+    "status": "Remplacé",
+    "note": "Le formulaire TrustArc identifie Dun & Bradstreet et figure dans sa déclaration. Le lien NetWise est périmé. Utiliser le formulaire D&B de préférence à la boîte NetWise.",
+    "url": "https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.netwisedata.com/consumer-privacy",
+        "http": "404",
+        "final": "https://www.netwisedata.com/consumer-privacy",
+        "browser": "Chargement non concluant"
+      },
+      {
+        "url": "https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082",
+        "http": "200",
+        "final": "https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082",
+        "browser": "200"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Formulaire affiché",
+      "registry": "1507",
+      "contact": "privacyofficer@dnb.com",
+      "fallback": "https://www.dnb.com/en-us/why-dnb/data-transparency.html",
+      "extra": [
+        {
+          "url": "https://www.dnb.com/en-us/why-dnb/data-transparency.html",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "explorium": {
+    "status": "Indisponible",
+    "note": "Les deux liens sont en erreur 404. La notice annonce une cessation au 31 décembre 2026 et indique que les demandes ne sont plus acceptées.",
+    "url": "https://www.explorium.ai/privacy/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.explorium.ai/do-not-sell-my-personal-information/",
+        "http": "404",
+        "final": "https://www.explorium.ai/do-not-sell-my-personal-information/"
+      },
+      {
+        "url": "https://www.explorium.ai/platform-privacy-policy/",
+        "http": "404",
+        "final": "https://www.explorium.ai/platform-privacy-policy/"
+      }
+    ]
+  },
+  "fastpeoplesearch": {
+    "status": "À revoir",
+    "note": "Les deux chemins convergent vers le même contrôle de sécurité. Le contact de Mississippi Tornado Alley est commun aux quatre sites. Préciser le domaine concerné. Le formulaire de retrait reste à vérifier.",
+    "url": "https://www.fastpeoplesearch.com/removal",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.fastpeoplesearch.com/removal",
+        "http": "301 → 403",
+        "final": "https://privacy.fastpeoplesearch.com/optout",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.fastpeoplesearch.com/optout",
+        "http": "301 → 403",
+        "final": "https://privacy.fastpeoplesearch.com/optout",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Non résolu",
+      "registry": "1366",
+      "contact": "privacy@mtalley.zendesk.com",
+      "fallback": "https://www.fastpeoplesearch.com/privacy",
+      "extra": [
+        {
+          "url": "https://www.fastpeoplesearch.com/privacy",
+          "http": "403"
+        },
+        {
+          "url": "https://mtalley.zendesk.com/hc/en-us/requests/new",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "hunter-web-services": {
+    "status": "Conservé",
+    "note": "Formulaire de retrait Hunter. L’autre page explique la procédure.",
+    "url": "https://www.hunter.io/claim?ref=donotsell",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.hunter.io/claim?ref=donotsell",
+        "http": "301 → 200",
+        "final": "https://hunter.io/claim"
+      },
+      {
+        "url": "https://help.hunter.io/en/articles/2020343-remove-your-data-from-hunter",
+        "http": "200",
+        "final": "https://help.hunter.io/en/articles/2020343-remove-your-data-from-hunter"
+      }
+    ]
+  },
+  "infofreecom": {
+    "status": "Remplacé",
+    "note": "La politique indique le lien « Remove My Name/Opt-Out » en pied de page. Sa destination est bloquée, comme les deux liens initiaux. La politique publie un numéro pour les questions. Éviter la boîte comptable.",
+    "url": "https://infofree.com/privacy-policy/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://privacycompliance.biz/databaseusa-opt-out-process/",
+        "http": "403",
+        "final": "https://privacycompliance.biz/databaseusa-opt-out-process/",
+        "browser": "403"
+      },
+      {
+        "url": "https://privacycompliance.biz/other-infofree/",
+        "http": "403",
+        "final": "https://privacycompliance.biz/other-infofree/",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://infofree.com/",
+    "review": {
+      "result": "Notice accessible",
+      "registry": "",
+      "contact": "+1 877 702 2474",
+      "fallback": "https://privacycompliance.biz/other-dbusa/",
+      "extra": [
+        {
+          "url": "https://infofree.com/privacy-policy/",
+          "http": "200"
+        },
+        {
+          "url": "https://infofree.com/",
+          "http": "200"
+        },
+        {
+          "url": "https://privacycompliance.biz/other-dbusa/",
+          "http": "403"
+        },
+        {
+          "url": "https://privacycompliance.biz/infofree-ccpa-cpra/",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "instantcheckmate": {
+    "status": "Remplacé",
+    "note": "Centre de retrait du groupe PeopleConnect. Les deux liens de la marque sont bloqués.",
+    "url": "https://suppression.peopleconnect.us/login",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.instantcheckmate.com/opt-out",
+        "http": "403",
+        "final": "https://www.instantcheckmate.com/opt-out"
+      },
+      {
+        "url": "https://www.instantcheckmate.com/privacy-center",
+        "http": "403",
+        "final": "https://www.instantcheckmate.com/privacy-center"
+      },
+      {
+        "url": "https://suppression.peopleconnect.us/login",
+        "http": "200",
+        "final": "https://suppression.peopleconnect.us/login"
+      }
+    ],
+    "evidence": "https://peopleconnect.us/people-search/"
+  },
+  "intentmacro": {
+    "status": "Équivalents",
+    "note": "Même politique après redirection et normalisation du domaine.",
+    "url": "https://www.intentmacro.com/ccpa-privacy",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.intentmacro.com/ccpa-privacy",
+        "http": "301 → 200",
+        "final": "https://intentmacro.com/ccpa-privacy/"
+      },
+      {
+        "url": "https://intentmacro.com/ccpa-privacy/",
+        "http": "200",
+        "final": "https://intentmacro.com/ccpa-privacy/"
+      }
+    ]
+  },
+  "intentgine": {
+    "status": "Équivalents",
+    "note": "Même politique après redirection et normalisation du domaine.",
+    "url": "https://www.intentgine.com/ccpa-privacy",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.intentgine.com/ccpa-privacy",
+        "http": "301 → 200",
+        "final": "https://intentgine.com/ccpa-privacy/"
+      },
+      {
+        "url": "https://intentgine.com/ccpa-privacy/",
+        "http": "200",
+        "final": "https://intentgine.com/ccpa-privacy/"
+      }
+    ]
+  },
+  "jd-power-a-corporation-of-delaware": {
+    "status": "Conservé",
+    "note": "La page J.D. Power référence le formulaire OneTrust proposé.",
+    "url": "https://www.jdpower.com/privacy/dsar",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.jdpower.com/privacy/dsar",
+        "http": "200",
+        "final": "https://www.jdpower.com/privacy/dsar"
+      },
+      {
+        "url": "https://privacyportal.onetrust.com/webform/5e27ce89-3714-4976-8df7-1d1560e32aa1/d6419967-880f-480f-9935-960045988858",
+        "http": "200",
+        "final": "https://privacyportal.onetrust.com/webform/5e27ce89-3714-4976-8df7-1d1560e32aa1/d6419967-880f-480f-9935-960045988858"
+      }
+    ]
+  },
+  "komodo-health": {
+    "status": "Conservé",
+    "note": "La notice officielle désigne le premier lien pour l’opposition à la vente en Californie.",
+    "url": "https://komodohealth-privacy.my.onetrust.com/webform/5c3cf8b1-3cf1-422d-84d5-618844b7316f/580adaab-6481-479f-9643-50464eea9863",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://komodohealth-privacy.my.onetrust.com/webform/5c3cf8b1-3cf1-422d-84d5-618844b7316f/580adaab-6481-479f-9643-50464eea9863",
+        "http": "200",
+        "final": "https://komodohealth-privacy.my.onetrust.com/webform/5c3cf8b1-3cf1-422d-84d5-618844b7316f/580adaab-6481-479f-9643-50464eea9863"
+      },
+      {
+        "url": "https://komodohealth-privacy.my.onetrust.com/webform/5c3cf8b1-3cf1-422d-84d5-618844b7316f/267fe393-726e-4ba9-87ad-c470e0e554ae",
+        "http": "200",
+        "final": "https://komodohealth-privacy.my.onetrust.com/webform/5c3cf8b1-3cf1-422d-84d5-618844b7316f/267fe393-726e-4ba9-87ad-c470e0e554ae"
+      }
+    ],
+    "evidence": "https://www.komodohealth.com/privacy-notice/"
+  },
+  "leadiq": {
+    "status": "Remplacé",
+    "note": "La procédure de retrait LeadIQ est plus précise que le centre général.",
+    "url": "https://leadiq.com/request-removal",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://privacy.leadiq.com/privacy-center",
+        "http": "200",
+        "final": "https://privacy.leadiq.com/privacy-center"
+      },
+      {
+        "url": "https://leadiq.com/request-removal",
+        "http": "200",
+        "final": "https://leadiq.com/request-removal"
+      }
+    ]
+  },
+  "lookify": {
+    "status": "Conservé",
+    "note": "Les deux variantes figurent dans la politique officielle. Accès direct bloqué.",
+    "url": "https://www.lookify.io/opt-out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.lookify.io/opt-out",
+        "http": "403",
+        "final": "https://www.lookify.io/opt-out"
+      },
+      {
+        "url": "https://lookify.io/opt-out",
+        "http": "403",
+        "final": "https://lookify.io/opt-out"
+      }
+    ],
+    "evidence": "https://lookify.io/privacy-policy"
+  },
+  "neighborwho": {
+    "status": "Remplacé",
+    "note": "La page de retrait historique est en erreur 404. La FAQ officielle explique le retrait.",
+    "url": "https://www.neighborwho.com/faq/privacy/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://neighborwho.com/remove",
+        "http": "301 → 301 → 404",
+        "final": "https://www.neighborwho.com/remove/"
+      },
+      {
+        "url": "https://www.beenverified.com/app/optout/search",
+        "http": "301 → 403",
+        "final": "https://www.beenverified.com/svc/optout/search/"
+      }
+    ]
+  },
+  "nielsen": {
+    "status": "Conservé",
+    "note": "La seconde page ne concerne que Nielsen Marketing Cloud. Conserver les principes généraux.",
+    "url": "https://www.nielsen.com/us/en/legal/privacy-statement/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.nielsen.com/us/en/legal/privacy-statement/",
+        "http": "301 → 200",
+        "final": "https://www.nielsen.com/legal/privacy-principles/"
+      },
+      {
+        "url": "https://sites.nielsen.com/legal/privacy-statement/exelate-privacy-policy/opt-in-opt-out/",
+        "http": "200",
+        "final": "https://sites.nielsen.com/legal/privacy-statement/exelate-privacy-policy/opt-in-opt-out/"
+      }
+    ]
+  },
+  "the-open-data-people": {
+    "status": "Équivalents",
+    "note": "Même écran de retrait sur les deux variantes du domaine.",
+    "url": "https://www.openpeoplesearch.com/Consumer",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.openpeoplesearch.com/Consumer",
+        "http": "200",
+        "final": "https://www.openpeoplesearch.com/Consumer"
+      },
+      {
+        "url": "https://openpeoplesearch.com/Consumer",
+        "http": "200",
+        "final": "https://openpeoplesearch.com/Consumer"
+      }
+    ]
+  },
+  "optimal-fusion": {
+    "status": "Remplacé",
+    "note": "Formulaire de droits CCPA avec choix sur la vente des données.",
+    "url": "https://optimalfusion.com/do-not-sell-my-personal-information/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.optimalfusion.com/adpreferences/",
+        "http": "301 → 200",
+        "final": "https://optimalfusion.com/adpreferences/"
+      },
+      {
+        "url": "https://optimalfusion.com/do-not-sell-my-personal-information/",
+        "http": "200",
+        "final": "https://optimalfusion.com/do-not-sell-my-personal-information/"
+      }
+    ]
+  },
+  "orgio": {
+    "status": "Remplacé",
+    "note": "La page indexée décrit le blocage de l’ajout de données à The Org. La lecture directe est bloquée.",
+    "url": "https://theorg.com/opt-out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.theorg.com/do-not-sell",
+        "http": "301 → 403",
+        "final": "https://theorg.com/do-not-sell"
+      },
+      {
+        "url": "https://theorg.com/opt-out",
+        "http": "403",
+        "final": "https://theorg.com/opt-out"
+      }
+    ],
+    "evidence": "https://theorg.com/opt-out"
+  },
+  "peopleconnect": {
+    "status": "Conservé",
+    "note": "Centre de retrait PeopleConnect. L’autre adresse concerne les droits californiens.",
+    "url": "https://suppression.peopleconnect.us/privacy-center",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://suppression.peopleconnect.us/privacy-center",
+        "http": "200",
+        "final": "https://suppression.peopleconnect.us/privacy-center"
+      },
+      {
+        "url": "https://peopleconnect.us/california-privacy-rights-disclosure",
+        "http": "301 → 200",
+        "final": "https://peopleconnect.us/california-privacy-rights-disclosure/"
+      }
+    ]
+  },
+  "people-data-labs": {
+    "status": "Remplacé",
+    "note": "Page officielle sur la non-vente. Le centre de confidentialité nécessite JavaScript.",
+    "url": "https://www.peopledatalabs.com/do-not-sell-or-share",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://privacy.peopledatalabs.com/policies?name=privacy-center#people-data-labs-privacy-center",
+        "http": "200",
+        "final": "https://privacy.peopledatalabs.com/policies?name=privacy-center#people-data-labs-privacy-center"
+      },
+      {
+        "url": "https://www.peopledatalabs.com/do-not-sell-or-share",
+        "http": "200",
+        "final": "https://www.peopledatalabs.com/do-not-sell-or-share"
+      }
+    ]
+  },
+  "the-people-searchers": {
+    "status": "Remplacé",
+    "note": "La première page est vide. La seconde distingue la suppression de fiche et la non-vente.",
+    "url": "https://www.peoplesearcher.com/api/helper/optOutLight/search",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.peoplesearcher.com/optOut/name/landing",
+        "http": "200",
+        "final": "https://www.peoplesearcher.com/optOut/name/landing"
+      },
+      {
+        "url": "https://www.peoplesearcher.com/api/helper/optOutLight/search",
+        "http": "200",
+        "final": "https://www.peoplesearcher.com/api/helper/optOutLight/search"
+      }
+    ]
+  },
+  "placeiq": {
+    "status": "Conservé",
+    "note": "La page de choix Precisely est lisible. Le formulaire externe est dynamique.",
+    "url": "https://www.precisely.com/your-privacy-choices",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.precisely.com/your-privacy-choices",
+        "http": "301 → 200",
+        "final": "https://www.precisely.com/your-privacy-choices/"
+      },
+      {
+        "url": "https://privacyportal-eu.onetrust.com/webform/d88b298e-1f7e-420f-949c-fedc475c1e77/afa5d3a0-dd94-44d6-9176-3d2000f91b6a",
+        "http": "200",
+        "final": "https://privacyportal-eu.onetrust.com/webform/d88b298e-1f7e-420f-949c-fedc475c1e77/afa5d3a0-dd94-44d6-9176-3d2000f91b6a"
+      }
+    ]
+  },
+  "private-records": {
+    "status": "Remplacé",
+    "note": "La première page est vide. La seconde propose un retrait de fiche.",
+    "url": "https://www.privaterecords.net/api/helper/optOutLight/search",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.privaterecords.net/optOut/name/landing",
+        "http": "200",
+        "final": "https://www.privaterecords.net/optOut/name/landing"
+      },
+      {
+        "url": "https://www.privaterecords.net/api/helper/optOutLight/search",
+        "http": "200",
+        "final": "https://www.privaterecords.net/api/helper/optOutLight/search"
+      }
+    ]
+  },
+  "infomatics": {
+    "status": "Remplacé",
+    "note": "La première page est vide. La seconde propose un retrait de fiche.",
+    "url": "https://www.privatereports.com/api/helper/optOutLight/search",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.privatereports.com/optOut/name/landing",
+        "http": "200",
+        "final": "https://www.privatereports.com/optOut/name/landing"
+      },
+      {
+        "url": "https://www.privatereports.com/api/helper/optOutLight/search",
+        "http": "200",
+        "final": "https://www.privatereports.com/api/helper/optOutLight/search"
+      }
+    ]
+  },
+  "pulsepoint": {
+    "status": "Conservé",
+    "note": "La politique officielle reste préférable au formulaire externe dont le domaine mentionne un test.",
+    "url": "https://www.pulsepoint.com/legal/platform-privacy-policy#opt-out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.pulsepoint.com/legal/platform-privacy-policy#opt-out",
+        "http": "200",
+        "final": "https://www.pulsepoint.com/legal/platform-privacy-policy#opt-out"
+      },
+      {
+        "url": "https://mynt-test-privacy.my.onetrust.com/webform/ebe19500-bc8d-487f-9d89-98fde8b270e2/bac5d2a2-fd3e-4830-99b6-bd2a69fec1c9",
+        "http": "200",
+        "final": "https://mynt-test-privacy.my.onetrust.com/webform/ebe19500-bc8d-487f-9d89-98fde8b270e2/bac5d2a2-fd3e-4830-99b6-bd2a69fec1c9"
+      }
+    ]
+  },
+  "qualfon": {
+    "status": "Conservé",
+    "note": "Page de choix disponible. Délai dépassé sur la demande directe.",
+    "url": "https://www.qualfon.com/privacy-policy/consumer-privacy-choices/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.qualfon.com/privacy-policy/consumer-privacy-choices/",
+        "http": "200",
+        "final": "https://www.qualfon.com/privacy-policy/consumer-privacy-choices/"
+      },
+      {
+        "url": "https://ccpa.qualfon.com/deletionrequest",
+        "http": "Délai dépassé",
+        "final": ""
+      }
+    ]
+  },
+  "salesintel-research": {
+    "status": "Conservé",
+    "note": "Procédure de retrait SalesIntel disponible. L’autre lien explique la collecte.",
+    "url": "https://salesintel.io/opt-out/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://salesintel.io/opt-out/",
+        "http": "200",
+        "final": "https://salesintel.io/opt-out/"
+      },
+      {
+        "url": "https://salesintel.io/data-gathering-privacy/",
+        "http": "200",
+        "final": "https://salesintel.io/data-gathering-privacy/"
+      }
+    ]
+  },
+  "searchpeoplefree": {
+    "status": "À revoir",
+    "note": "Les deux variantes sont bloquées et aboutissent à des chemins distincts. Le contact de Mississippi Tornado Alley est commun aux quatre sites. Préciser le domaine concerné. Le formulaire de retrait reste à vérifier.",
+    "url": "https://www.searchpeoplefree.com/optout",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.searchpeoplefree.com/optout",
+        "http": "403",
+        "final": "https://www.searchpeoplefree.com/optout",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.searchpeoplefree.com/opt-out",
+        "http": "301 → 403",
+        "final": "https://privacy.searchpeoplefree.com/optout",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Non résolu",
+      "registry": "1366",
+      "contact": "privacy@mtalley.zendesk.com",
+      "fallback": "https://www.searchpeoplefree.com/privacy",
+      "extra": [
+        {
+          "url": "https://www.searchpeoplefree.com/privacy",
+          "http": "403"
+        },
+        {
+          "url": "https://mtalley.zendesk.com/hc/en-us/requests/new",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "searchbug": {
+    "status": "Équivalents",
+    "note": "Même document, seule l’ancre change.",
+    "url": "https://www.searchbug.com/ccpa.aspx#DoNoSell",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.searchbug.com/ccpa.aspx#DoNoSell",
+        "http": "200",
+        "final": "https://www.searchbug.com/ccpa.aspx#DoNoSell"
+      },
+      {
+        "url": "https://www.searchbug.com/ccpa.aspx",
+        "http": "200",
+        "final": "https://www.searchbug.com/ccpa.aspx"
+      }
+    ]
+  },
+  "share-local-media": {
+    "status": "Conservé",
+    "note": "Le lien initial figure dans la politique du site. Accès automatisé refusé.",
+    "url": "https://opt-out.sharelocalmedia.com/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://opt-out.sharelocalmedia.com/",
+        "http": "403",
+        "final": "https://opt-out.sharelocalmedia.com/"
+      },
+      {
+        "url": "https://privacy.sharelocalmedia.com/",
+        "http": "403",
+        "final": "https://privacy.sharelocalmedia.com/"
+      }
+    ],
+    "evidence": "https://www.sharelocalmedia.com/privacy-policy"
+  },
+  "snovio": {
+    "status": "Équivalents",
+    "note": "Même page de non-vente après redirection.",
+    "url": "https://www.snov.io/do-not-sell-my-personal-information",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.snov.io/do-not-sell-my-personal-information",
+        "http": "301 → 200",
+        "final": "https://snov.io/do-not-sell-my-personal-information"
+      },
+      {
+        "url": "https://snov.io/do-not-sell-my-personal-information",
+        "http": "200",
+        "final": "https://snov.io/do-not-sell-my-personal-information"
+      }
+    ]
+  },
+  "social-catfish": {
+    "status": "Conservé",
+    "note": "La déclaration de 2025 indique le lien avec le paramètre request_optout. Les deux variantes restent bloquées. Le registre 2026 donne un contact dédié, distinct de la boîte de bienvenue.",
+    "url": "https://www.socialcatfish.com/opt-out/?id=request_optout",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.socialcatfish.com/opt-out/?id=request_optout",
+        "http": "301 → 403",
+        "final": "https://socialcatfish.com/opt-out/?id=request_optout",
+        "browser": "403"
+      },
+      {
+        "url": "https://socialcatfish.com/opt-out/",
+        "http": "403",
+        "final": "https://socialcatfish.com/opt-out/",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://cppa.ca.gov/data_broker_registry/registry2025.csv",
+    "review": {
+      "result": "Référence officielle",
+      "registry": "1766",
+      "contact": "PrivacyRequests@socialcatfish.com",
+      "fallback": "",
+      "extra": [
+        {
+          "url": "https://socialcatfish.com",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "spy-dialer": {
+    "status": "Remplacé",
+    "note": "La notice officielle désigne le second lien pour le retrait. Les deux chemins convergent vers le même contrôle de sécurité.",
+    "url": "https://www.spydialer.com/optout",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.spydialer.com/Consumers/",
+        "http": "301 → 403",
+        "final": "https://privacy.spydialer.com/optout",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.spydialer.com/optout",
+        "http": "301 → 403",
+        "final": "https://privacy.spydialer.com/optout",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://www.spydialer.com/donotsell.aspx",
+    "review": {
+      "result": "Référence officielle",
+      "registry": "1393",
+      "contact": "info@spydialer.com",
+      "fallback": "https://spydialer.com/privacy.aspx",
+      "extra": [
+        {
+          "url": "https://spydialer.com/privacy.aspx",
+          "http": "200"
+        },
+        {
+          "url": "https://www.spydialer.com/donotsell.aspx",
+          "http": "200"
+        }
+      ]
+    }
+  },
+  "heartbeatai": {
+    "status": "Conservé",
+    "note": "Le second domaine concerne Swordfish. Conserver le portail propre à Heartbeat.",
+    "url": "https://heartbeat.ai/optout",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://heartbeat.ai/optout",
+        "http": "200",
+        "final": "https://heartbeat.ai/optout"
+      },
+      {
+        "url": "https://swordfish.ai/Optout",
+        "http": "200",
+        "final": "https://swordfish.ai/Optout"
+      }
+    ]
+  },
+  "truthfinder": {
+    "status": "Remplacé",
+    "note": "Centre de retrait du groupe PeopleConnect. Les deux liens de la marque sont bloqués.",
+    "url": "https://suppression.peopleconnect.us/login",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.truthfinder.com/opt-out",
+        "http": "403",
+        "final": "https://www.truthfinder.com/opt-out"
+      },
+      {
+        "url": "https://www.truthfinder.com/privacy-center",
+        "http": "403",
+        "final": "https://www.truthfinder.com/privacy-center"
+      },
+      {
+        "url": "https://suppression.peopleconnect.us/login",
+        "http": "200",
+        "final": "https://suppression.peopleconnect.us/login"
+      }
+    ],
+    "evidence": "https://peopleconnect.us/people-search/"
+  },
+  "tunnl": {
+    "status": "Remplacé",
+    "note": "Le portail de demandes est référencé par la politique officielle Tunnl.",
+    "url": "https://privacy.tunnldata.com/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.tunnldata.com/privacy-policy#Universal-Opt-Out-Mechanisms",
+        "http": "200",
+        "final": "https://www.tunnldata.com/privacy-policy#Universal-Opt-Out-Mechanisms"
+      },
+      {
+        "url": "https://privacy.tunnldata.com/",
+        "http": "200",
+        "final": "https://privacy.tunnldata.com/"
+      }
+    ]
+  },
+  "us-marketing-group": {
+    "status": "Équivalents",
+    "note": "Même politique après redirection, avec ou sans ancre.",
+    "url": "https://www.usmarketinggrp.com/privacy-policy/#CCPA",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.usmarketinggrp.com/privacy-policy/#CCPA",
+        "http": "301 → 200",
+        "final": "https://usmarketinggrp.com/privacy-policy/"
+      },
+      {
+        "url": "https://usmarketinggrp.com/privacy-policy/",
+        "http": "200",
+        "final": "https://usmarketinggrp.com/privacy-policy/"
+      }
+    ]
+  },
+  "uplead": {
+    "status": "Équivalents",
+    "note": "La seconde adresse redirige vers la première.",
+    "url": "https://www.uplead.com/opt-out/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.uplead.com/opt-out/",
+        "http": "200",
+        "final": "https://www.uplead.com/opt-out/"
+      },
+      {
+        "url": "https://www.uplead.com/opt-out-request/",
+        "http": "301 → 200",
+        "final": "https://www.uplead.com/opt-out/"
+      }
+    ]
+  },
+  "valassis-direct-mail": {
+    "status": "Conservé",
+    "note": "Le portail Valassis est référencé par la page de choix de RRD.",
+    "url": "https://www.rrd.com/do-not-sell",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.rrd.com/do-not-sell",
+        "http": "200",
+        "final": "https://www.rrd.com/do-not-sell"
+      },
+      {
+        "url": "https://privacyportal.onetrust.com/webform/45e4be25-919b-483f-9f95-12809576a2b3/6e633594-9a81-48bb-97ab-6fb29bf46019",
+        "http": "200",
+        "final": "https://privacyportal.onetrust.com/webform/45e4be25-919b-483f-9f95-12809576a2b3/6e633594-9a81-48bb-97ab-6fb29bf46019"
+      }
+    ]
+  },
+  "veeva-systems": {
+    "status": "Conservé",
+    "note": "La page Veeva référence le formulaire proposé.",
+    "url": "https://www.veeva.com/privacy/do-not-sell-share/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.veeva.com/privacy/do-not-sell-share/",
+        "http": "200",
+        "final": "https://www.veeva.com/privacy/do-not-sell-share/"
+      },
+      {
+        "url": "https://privacyportal.onetrust.com/webform/3d676ed2-16b1-4c48-97f8-a911923a3adf/a0df0a98-d990-40ff-9bdb-35b5f9e06620",
+        "http": "200",
+        "final": "https://privacyportal.onetrust.com/webform/3d676ed2-16b1-4c48-97f8-a911923a3adf/a0df0a98-d990-40ff-9bdb-35b5f9e06620"
+      }
+    ]
+  },
+  "we-inform": {
+    "status": "Remplacé",
+    "note": "La première page est vide. La seconde propose un retrait de fiche.",
+    "url": "https://www.weinform.org/api/helper/optOutLight/search",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.weinform.org/optOut/name/landing",
+        "http": "200",
+        "final": "https://www.weinform.org/optOut/name/landing"
+      },
+      {
+        "url": "https://www.weinform.org/api/helper/optOutLight/search",
+        "http": "200",
+        "final": "https://www.weinform.org/api/helper/optOutLight/search"
+      }
+    ]
+  },
+  "winr-data-bv": {
+    "status": "Remplacé",
+    "note": "Les deux anciens formulaires OneTrust sont retirés. Le portail publié par WINR Nexus affiche le choix du pays et la demande de suppression ou d’opposition. Vérifier l’entité applicable.",
+    "url": "https://privacy.winrcorp.com/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://privacyportal-au.onetrust.com/webform/ad3cafad-4bf2-4d22-951f-57cc1fd05690/5fa8f2da-0508-42a6-bbc7-9b031898d10c",
+        "http": "200",
+        "final": "https://privacyportal-au.onetrust.com/webform/ad3cafad-4bf2-4d22-951f-57cc1fd05690/5fa8f2da-0508-42a6-bbc7-9b031898d10c",
+        "browser": "200"
+      },
+      {
+        "url": "https://privacyportal-au.onetrust.com/webform/ad3cafad-4bf2-4d22-951f-57cc1fd05690/d1a19402-f516-4c1f-8ce0-9f58e9cecbd9",
+        "http": "200",
+        "final": "https://privacyportal-au.onetrust.com/webform/ad3cafad-4bf2-4d22-951f-57cc1fd05690/d1a19402-f516-4c1f-8ce0-9f58e9cecbd9",
+        "browser": "200"
+      }
+    ],
+    "evidence": "https://www.winrdata.com/privacy-policy/nexus/",
+    "review": {
+      "result": "Formulaire affiché",
+      "registry": "",
+      "contact": "privacy@winrdata.com",
+      "fallback": "",
+      "extra": [
+        {
+          "url": "https://privacy.winrcorp.com/",
+          "http": "200"
+        },
+        {
+          "url": "https://www.winrdata.com/privacy-policy/nexus/",
+          "http": "200"
+        },
+        {
+          "url": "https://www.winrdata.com/privacy-policy-us/",
+          "http": "404"
+        }
+      ]
+    }
+  },
+  "wiza": {
+    "status": "Équivalents",
+    "note": "Même formulaire de retrait après normalisation du port HTTPS.",
+    "url": "https://www.wiza.co/optout_directory",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.wiza.co/optout_directory",
+        "http": "301 → 301 → 200",
+        "final": "https://wiza.co:443/optout-directory"
+      },
+      {
+        "url": "https://wiza.co/optout-directory",
+        "http": "200",
+        "final": "https://wiza.co/optout-directory"
+      }
+    ]
+  },
+  "zabasearch": {
+    "status": "Remplacé",
+    "note": "Intelius déclare ce domaine. Le portail PeopleConnect couvre Intelius et permet de masquer des rapports. La couverture de cette marque et des résultats par adresse ou téléphone reste à confirmer.",
+    "url": "https://suppression.peopleconnect.us/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.zabasearch.com/block_records",
+        "http": "403",
+        "final": "https://www.zabasearch.com/block_records",
+        "browser": "403"
+      },
+      {
+        "url": "https://suppression.peopleconnect.us/",
+        "http": "200",
+        "final": "https://suppression.peopleconnect.us/",
+        "browser": "200"
+      }
+    ],
+    "evidence": "https://peopleconnect.us/people-search/",
+    "review": {
+      "result": "Portail du groupe",
+      "registry": "1242",
+      "contact": "legal@intelius.com",
+      "fallback": "https://www.intelius.com/privacy-center",
+      "extra": [
+        {
+          "url": "https://peopleconnect.us/people-search/",
+          "http": "200"
+        },
+        {
+          "url": "https://suppression.peopleconnect.us/login",
+          "http": "200"
+        }
+      ]
+    }
+  },
+  "aidentified": {
+    "status": "Équivalents",
+    "note": "Les deux chemins mènent à la page de suppression.",
+    "url": "https://www.aidentified.com/delete-my-data",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.aidentified.com/delete-my-data",
+        "http": "200",
+        "final": "https://www.aidentified.com/delete-my-data"
+      },
+      {
+        "url": "https://www.aidentified.com/do-not-sell-my-data/",
+        "http": "301 → 301 → 200",
+        "final": "https://www.aidentified.com/delete-my-data"
+      }
+    ]
+  },
+  "audience-acuity": {
+    "status": "Conservé",
+    "note": "Le premier lien fonctionne après redirection. La variante sans www renvoie une erreur 404.",
+    "url": "https://www.audienceacuity.com/opt-out-of-database",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.audienceacuity.com/opt-out-of-database",
+        "http": "301 → 200",
+        "final": "https://optout.audienceacuity.com"
+      },
+      {
+        "url": "https://audienceacuity.com/opt-out-of-database/",
+        "http": "404",
+        "final": "https://audienceacuity.com/opt-out-of-database/"
+      }
+    ]
+  },
+  "erepublic": {
+    "status": "Remplacé",
+    "note": "Ancien domaine Salesforce en erreur 404. Le nouveau formulaire identifie e.Republic.",
+    "url": "https://erepublic.my.salesforce-sites.com/PrivacyRequest/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://erepublic.secure.force.com/PrivacyRequest/",
+        "http": "404",
+        "final": "https://erepublic.secure.force.com/PrivacyRequest/"
+      },
+      {
+        "url": "https://erepublic.my.salesforce-sites.com/PrivacyRequest/",
+        "http": "200",
+        "final": "https://erepublic.my.salesforce-sites.com/PrivacyRequest/"
+      }
+    ]
+  },
+  "fifty-technology": {
+    "status": "Remplacé",
+    "note": "La variante avec www mène à l’accueil. La page sans www détaille les choix.",
+    "url": "https://fifty.io/opt-out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.fifty.io/opt-out",
+        "http": "301 → 200",
+        "final": "https://fifty.io"
+      },
+      {
+        "url": "https://fifty.io/opt-out",
+        "http": "200",
+        "final": "https://fifty.io/opt-out"
+      }
+    ]
+  },
+  "intelius": {
+    "status": "Remplacé",
+    "note": "Centre de retrait du groupe PeopleConnect. L’adresse de la marque est bloquée.",
+    "url": "https://suppression.peopleconnect.us/login",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.intelius.com/opt-out",
+        "http": "403",
+        "final": "https://www.intelius.com/opt-out"
+      },
+      {
+        "url": "https://suppression.peopleconnect.us/login",
+        "http": "200",
+        "final": "https://suppression.peopleconnect.us/login"
+      }
+    ],
+    "evidence": "https://peopleconnect.us/people-search/"
+  },
+  "experian-marketing": {
+    "status": "Conservé",
+    "note": "Le lien avec tiret est en erreur 404. La page initiale reste accessible.",
+    "url": "https://www.experian.com/privacy/opting_out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.experian.com/privacy/opting_out",
+        "http": "200",
+        "final": "https://www.experian.com/privacy/opting_out"
+      },
+      {
+        "url": "https://www.experian.com/privacy/opting-out",
+        "http": "404",
+        "final": "https://www.experian.com/privacy/opting-out"
+      }
+    ]
+  },
+  "beenverified": {
+    "status": "Remplacé",
+    "note": "Les deux chemins initiaux convergent. BeenVerified indique une démarche groupée dans les registres 2025 et 2026. Accès direct bloqué sur cette page également.",
+    "url": "https://www.beenverified.com/svc/optout/search/comprehensive_optouts",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.beenverified.com/app/optout/search",
+        "http": "301 → 403",
+        "final": "https://www.beenverified.com/svc/optout/search/",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.beenverified.com/svc/optout/search/",
+        "http": "403",
+        "final": "https://www.beenverified.com/svc/optout/search/",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Référence officielle",
+      "registry": "1322",
+      "contact": "privacy@beenverified.com",
+      "fallback": "",
+      "extra": [
+        {
+          "url": "https://www.beenverified.com/svc/optout/search/comprehensive_optouts",
+          "http": "403"
+        },
+        {
+          "url": "https://www.beenverified.com/app/optout/form",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "usphonebook": {
+    "status": "À revoir",
+    "note": "Les deux chemins convergent vers le même contrôle de sécurité. Le contact de Mississippi Tornado Alley est commun aux quatre sites. Préciser le domaine concerné. Le formulaire de retrait reste à vérifier.",
+    "url": "https://www.usphonebook.com/opt-out",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.usphonebook.com/opt-out",
+        "http": "301 → 403",
+        "final": "https://privacy.usphonebook.com/optout",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.usphonebook.com/removal",
+        "http": "301 → 403",
+        "final": "https://privacy.usphonebook.com/optout",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Non résolu",
+      "registry": "1366",
+      "contact": "privacy@mtalley.zendesk.com",
+      "fallback": "",
+      "extra": [
+        {
+          "url": "https://www.usphonebook.com/privacy",
+          "http": "403"
+        },
+        {
+          "url": "https://mtalley.zendesk.com/hc/en-us/requests/new",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "mylife": {
+    "status": "À revoir",
+    "note": "Les deux formulaires et la politique sont bloqués. Insightbridge déclare MyLife et un contact de support. Demander le lien actuel avant tout partage de données.",
+    "url": "https://www.mylife.com/ccpa/index.pubview",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://www.mylife.com/ccpa/index.pubview",
+        "http": "403",
+        "final": "https://www.mylife.com/ccpa/index.pubview",
+        "browser": "403"
+      },
+      {
+        "url": "https://www.mylife.com/privacyrequest",
+        "http": "403",
+        "final": "https://www.mylife.com/privacyrequest",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Non résolu",
+      "registry": "1387",
+      "contact": "membersupport@mylife.com",
+      "fallback": "https://www.mylife.com/privacy-policy",
+      "extra": [
+        {
+          "url": "https://www.mylife.com/",
+          "http": "403"
+        },
+        {
+          "url": "https://www.mylife.com/privacy-policy",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "nuwber": {
+    "status": "À revoir",
+    "note": "Le retrait, l’opposition et la politique publiée au registre sont bloqués. Le support déclaré permet de demander la procédure adaptée.",
+    "url": "https://nuwber.com/removal/link",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://nuwber.com/removal/link",
+        "http": "403",
+        "final": "https://nuwber.com/removal/link",
+        "browser": "403"
+      },
+      {
+        "url": "https://nuwber.com/optout",
+        "http": "403",
+        "final": "https://nuwber.com/optout",
+        "browser": "403"
+      }
+    ],
+    "evidence": "https://privacy.ca.gov/resources/data-broker-registry/",
+    "review": {
+      "result": "Non résolu",
+      "registry": "1042",
+      "contact": "support@nuwber.com",
+      "fallback": "https://nuwber.com/policy",
+      "extra": [
+        {
+          "url": "https://nuwber.com/policy",
+          "http": "403"
+        },
+        {
+          "url": "https://www.nuwber.com/policy",
+          "http": "403"
+        }
+      ]
+    }
+  },
+  "acxiom": {
+    "status": "Remplacé",
+    "note": "Portail officiel Acxiom accessible. Le lien historique est bloqué.",
+    "url": "https://www.acxiom.com/optout/",
+    "checked": "2026-12-26",
+    "checks": [
+      {
+        "url": "https://isapps.acxiom.com/optout/optout.aspx",
+        "http": "403",
+        "final": "https://isapps.acxiom.com/optout/optout.aspx"
+      },
+      {
+        "url": "https://www.acxiom.com/optout/",
+        "http": "200",
+        "final": "https://www.acxiom.com/optout/"
+      }
+    ]
+  }
+}

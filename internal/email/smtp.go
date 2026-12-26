@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/tls"
 	"fmt"
+	"mime"
 	"net/smtp"
 	"strings"
 
@@ -35,7 +36,7 @@ func (s *SMTPSender) Send(ctx context.Context, msg Message) Result {
 	var message strings.Builder
 	message.WriteString(fmt.Sprintf("From: %s\r\n", msg.From))
 	message.WriteString(fmt.Sprintf("To: %s\r\n", msg.To))
-	message.WriteString(fmt.Sprintf("Subject: %s\r\n", msg.Subject))
+	message.WriteString(fmt.Sprintf("Subject: %s\r\n", mime.QEncoding.Encode("UTF-8", msg.Subject)))
 	message.WriteString("MIME-Version: 1.0\r\n")
 	message.WriteString("Content-Type: text/plain; charset=utf-8\r\n")
 	message.WriteString("\r\n")

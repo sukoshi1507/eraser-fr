@@ -215,9 +215,9 @@ func runInit() error {
 	fmt.Println("⚙️  Options")
 	fmt.Println()
 
-	templateChoice := prompt(reader, "Default template (gdpr/ccpa/generic) [generic]: ")
+	templateChoice := prompt(reader, "Modèle par défaut (gdpr/ccpa/generic) [gdpr]: ")
 	if templateChoice == "" {
-		templateChoice = "generic"
+		templateChoice = "gdpr"
 	}
 	cfg.Options.Template = templateChoice
 	cfg.Options.RateLimitMs = 2000

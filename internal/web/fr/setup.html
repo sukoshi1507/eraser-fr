@@ -1,0 +1,31 @@
+{{template "top" .}}
+<main class="setup"><article class="panel"><small>ERASER · CONFIGURATION</small>
+{{if .Error}}<h1>Enregistrement impossible</h1><p>{{.Error}}</p>
+{{else if eq .Step "welcome"}}<h1>Envoi par Gmail</h1>
+<p>Vous pouvez consulter l’annuaire et copier les modèles sans compte. Pour envoyer depuis Eraser, préparez un mot de passe d’application Gmail.</p>
+<p>Le profil et le mot de passe d’application seront conservés en clair dans votre fichier de configuration local, accessible à votre compte.</p>
+{{if .Configured}}<p>Terminer cet assistant remplacera votre profil et votre messagerie. Un changement d’adresse réinitialisera la réception des réponses.</p>{{end}}
+<a class="primary" href="/setup/profile">Commencer</a>
+{{else if eq .Step "profile"}}<h1>Votre identité</h1>
+<p>Le modèle RGPD utilise uniquement ces trois informations.</p>
+<form method="post" action="/setup/profile">{{template "token" .}}
+<label>Prénom<input required name="first_name" autocomplete="given-name" value="{{.Profile.FirstName}}"></label>
+<label>Nom<input required name="last_name" autocomplete="family-name" value="{{.Profile.LastName}}"></label>
+<label>Adresse électronique<input required name="email" type="email" autocomplete="email" value="{{.Profile.Email}}"></label>
+{{range .Errors}}<p role="alert">{{.}}</p>{{end}}<button class="primary">Continuer</button></form>
+{{else if eq .Step "email"}}<h1>Messagerie</h1>
+<p>Créez un <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">mot de passe d’application Google ↗</a> dédié à Eraser. Gardez votre mot de passe habituel privé.</p>
+<form method="post" action="/setup/email">{{template "token" .}}
+<label>Adresse Gmail<input required type="email" autocomplete="username" name="smtp_username" value="{{if .Email.SMTP.Username}}{{.Email.SMTP.Username}}{{else}}{{.Profile.Email}}{{end}}"></label>
+<label>Mot de passe d’application<input type="password" required autocomplete="off" name="smtp_password"></label>
+<input type="hidden" name="smtp_host" value="smtp.gmail.com"><input type="hidden" name="smtp_port" value="465"><input type="hidden" name="smtp_tls" value="on">
+{{range .Errors}}<p role="alert">{{.}}</p>{{end}}<button class="primary">Continuer</button></form>
+<a href="/setup/profile">Modifier mon identité</a>
+{{else if eq .Step "test"}}<h1>Vérifier l’envoi</h1>
+<p>Le test facultatif envoie un courriel uniquement à {{.Profile.Email}}.</p>
+<button id="test">Envoyer le test</button><p role="status" id="result"></p>
+<form method="post" action="/setup/complete">{{template "token" .}}<button class="primary">Enregistrer la configuration</button></form><a href="/setup/email">Modifier la messagerie</a>
+{{else}}<h1>Configuration terminée</h1><p>Le modèle RGPD est sélectionné. Aucune demande d’effacement n’a été envoyée.</p>{{end}}
+<p><a href="/">Retour à l’annuaire</a></p></article></main>
+{{template "bottom" .}}
+{{define "token"}}<input type="hidden" name="gorilla.csrf.Token" value="{{.Token}}">{{end}}

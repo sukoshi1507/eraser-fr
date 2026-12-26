@@ -1,0 +1,79 @@
+{{define "top"}}<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eraser · Mes démarches RGPD</title>
+<meta name="csrf" content="{{.Token}}">
+<link rel="icon" href="/static/eraser.svg">
+<link rel="stylesheet" href="/static/css/fr.css">
+<script defer src="/static/js/fr.js"></script></head><body>
+<header><nav><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#14675c" rx="9"/><path d="M7 18 18 7l7 7-11 11H13z" fill="#ccf3bc"/><path d="m11 14 7 7M14 25h11" stroke="white" stroke-width="2"/></svg>Eraser</a>
+<a href="/">Annuaire</a><a href="/brouillons">Brouillons</a><a href="/#suivi">Historique</a>
+<a class="account" href="/setup">{{if .Configured}}Mon profil{{else}}Configurer l’envoi{{end}}</a></nav></header>
+{{end}}
+{{define "bottom"}}<footer>Stockage local · <a target="_blank" rel="noreferrer" href="https://cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3">Mes droits sur le site de la CNIL ↗</a> · <a href="/classique">Interface avancée (EN)</a></footer></body></html>{{end}}
+{{template "top" .}}
+<main>
+<section id="directory">
+<div class="intro"><small>PROTECTION DES DONNÉES</small>
+<h1>Mes démarches RGPD</h1>
+<p>Identifiez les organismes qui détiennent vos données, puis vérifiez chaque demande avant l’envoi.</p></div>
+<div class="grid"><div>
+<div class="filters">
+<input id="search" type="search" aria-label="Rechercher un organisme" placeholder="Nom, pays, activité…">
+<select id="region" aria-label="Zone géographique"><option value="">Toutes les zones</option><option value="FR">France</option><option value="eu">Europe (France incluse)</option><option value="global">Monde</option><option value="us">États-Unis</option></select>
+<select id="state" aria-label="Filtrer les fiches"><option value="">Toutes les fiches</option><option value="never">Sans envoi</option><option value="sent">Envoyées</option><option value="failed">Échecs</option><option value="match">Sources croisées</option><option value="manual">Démarches en ligne</option><option value="direct">Procédures dédiées</option><option value="conflict">Liens audités</option><option value="second">Seconde vérification</option><option value="review">À revoir</option><option value="replaced">Liens remplacés</option></select></div>
+<div class="panel">
+<div class="bar"><strong id="count" aria-live="polite">Annuaire</strong><button class="link" id="reset">Réinitialiser</button></div>
+<div id="rows"></div>
+<div class="bar"><button id="prev">Précédent</button><span id="page"></span><button id="next">Suivant</button></div>
+</div></div>
+<aside>
+<article class="feature"><small>FRANCE · DÉMARCHES DIRECTES</small>
+<h2>Passer par le site officiel</h2>
+<p>Les {{len .Europe}} fiches européennes incluent aussi des annuaires et des services de solvabilité.</p>
+{{range .Europe}}{{if .Label}}<a target="_blank" rel="noreferrer" href="{{.URL}}">{{.Name}} ↗<span>{{.Label}}</span></a>{{end}}{{end}}</article>
+<article class="panel"><h2>Mon suivi</h2><a href="/#suivi">{{.Sent}} organisme{{if ne .Sent 1}}s{{end}} contacté{{if ne .Sent 1}}s{{end}} →</a>
+{{if .Matched}}<p>{{.Matched}} fiches ont une correspondance possible dans les listes complémentaires.</p>
+{{end}}
+<button class="link" id="conflicts">{{.Conflicts}} fiches auditées →</button>
+<p><button class="link" id="review">{{.Unresolved}} à revoir →</button></p></article>
+<article><h2>Avant de contacter un organisme</h2><p>La zone indique le classement de l’annuaire. Elle ne suffit pas à établir si le RGPD s’applique. Vérifiez le destinataire sur son site officiel.</p></article>
+</aside></div>
+</section>
+<section hidden id="history"><small>JOURNAL LOCAL</small><h1>Historique des demandes</h1><p>Les 100 derniers envois et tentatives. Un envoi réussi ne confirme pas l’effacement.</p>
+<div class="panel">{{if .HistoryError}}<article>Historique indisponible.</article>{{else}}{{range .History}}<article class="row"><div><strong>{{.BrokerName}}</strong><span>{{.Email}} · {{.SentAt.Format "02/01/2006 à 15:04"}} · {{if eq .Template "gdpr"}}RGPD{{else}}{{.Template}}{{end}}</span></div><b>{{if eq .Status "sent"}}Envoyée{{else if eq .Status "failed"}}Échec{{else}}En attente{{end}}</b></article>{{else}}<article>Aucune demande pour le moment. <a href="/">Explorer l’annuaire</a></article>{{end}}{{end}}</div></section>
+</main>
+<dialog id="manual" aria-labelledby="entryName"><form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+<small id="market"></small><h2 id="entryName"></h2><p id="purpose"></p>
+<p id="destination"></p><a id="visit" class="primary" target="_blank" rel="noreferrer">Ouvrir le site ↗</a>
+<p id="check"></p><a id="provenance" target="_blank" rel="noreferrer">Voir la source ↗</a></dialog>
+<dialog id="draft" aria-labelledby="name">
+<button id="close" aria-label="Fermer">×</button><small>APERÇU · RGPD</small><h2 id="name"></h2>
+<p id="inquiryLink" hidden><a id="openInquiry">Ouvrir le brouillon de demande de procédure →</a><br>Le texte ci-dessous est une demande d’effacement distincte.</p>
+<p id="recipient"></p><a id="official" target="_blank" rel="noreferrer">Consulter la procédure indiquée ↗</a>
+<p id="audit"></p>
+<div id="reviewInfo" hidden>
+<strong id="reviewResult"></strong>
+<p id="contact"></p>
+<a id="registry" href="https://privacy.ca.gov/resources/data-broker-registry/" target="_blank" rel="noreferrer"></a>
+<a id="fallback" target="_blank" rel="noreferrer">Autre page officielle ↗</a>
+</div><a id="evidence" target="_blank" rel="noreferrer">Source du contrôle ↗</a><p id="sources"></p><details id="compare" hidden><summary>Voir les liens et les résultats HTTP</summary><div id="alternatives"></div></details><strong id="subject"></strong><pre id="body"></pre>
+<p id="notice" role="status"></p><div class="actions"><button id="copy">Copier le texte</button>
+{{if .Configured}}<button class="primary" id="send">Envoyer cette demande</button>{{else}}<a href="/setup" class="primary">Configurer l’envoi</a>{{end}}</div>
+</dialog>
+<div id="catalog" hidden>
+{{range .Manual}}
+<div data-id="{{.ID}}" data-name="{{.Name}}" data-status="manual" {{template "regional" .}}></div>
+{{end}}
+{{range .List}}
+{{$ref := index $.Refs .ID}}
+<div data-id="{{.ID}}" data-name="{{.Name}}" data-email="{{.Email}}" data-site="{{.Website}}"
+ {{if (index $.Regional .ID).Country}}{{template "regional" (index $.Regional .ID)}}{{end}}
+ {{if not (index $.Regional .ID).Country}}data-url="{{.OptOutURL}}" data-region="{{.Region}}" data-category="{{.Category}}"{{end}}
+ data-inquiry="{{index $.Inquiries .ID}}" data-disabled="{{.Disabled}}" data-status="{{.Status}}" data-date="{{.LastSent}}"
+ {{with index $.Audit .ID}}{{if .Status}}data-audit="{{.Status}}" data-note="{{.Note}}" data-evidence="{{.Evidence}}" data-checked="{{.Checked}}"
+ {{with .Review}}data-result="{{.Result}}" data-contact="{{.Contact}}" data-registry="{{.Registry}}" data-fallback="{{.Fallback}}" data-extra="{{range .Extra}}{{.HTTP}} · {{.URL}}&#10;{{end}}"{{end}}
+ data-checks="{{range .Checks}}{{.HTTP}}{{if .Browser}} (navigateur · {{.Browser}}){{end}} · {{.URL}}{{if and .Final (ne .URL .Final)}} → {{.Final}}{{end}}&#10;{{end}}"{{end}}{{end}}
+ {{if $ref}}data-sources="{{range $ref.Sources}}{{.}} · {{end}}" data-conflict="{{$ref.Conflict}}" data-alternatives="{{range $ref.Alternatives}}{{.}}&#10;{{end}}"{{end}}></div>
+{{end}}</div>
+{{define "regional"}}data-url="{{.URL}}" data-country="{{.Country}}" data-region="eu" data-category="{{.Category}}" data-route="{{.Route}}" data-http="{{.HTTP}}" data-source="{{.Source}}" data-checked="{{.Checked}}"{{end}}
+{{template "bottom" .}}

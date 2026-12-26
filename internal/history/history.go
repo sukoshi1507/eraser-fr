@@ -140,6 +140,22 @@ func (s *Store) migrate() error {
 	s.db.Exec(`ALTER TABLE pending_tasks ADD COLUMN opened_at DATETIME`)
 
 	query := `
+	-- Procedure inquiries must never count as erasure requests or enter batch jobs.
+	CREATE TABLE IF NOT EXISTS inquiry_signature (
+		id INTEGER PRIMARY KEY CHECK(id=1),
+		value TEXT NOT NULL,
+		revision INTEGER NOT NULL
+	);
+	INSERT OR IGNORE INTO inquiry_signature VALUES (1, '', 0);
+
+	CREATE TABLE IF NOT EXISTS inquiry_drafts (
+		id TEXT PRIMARY KEY,
+		subject TEXT NOT NULL,
+		body TEXT NOT NULL,
+		revision INTEGER NOT NULL,
+		state TEXT NOT NULL DEFAULT 'draft'
+	);
+
 	CREATE TABLE IF NOT EXISTS removal_requests (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		broker_id TEXT NOT NULL,
@@ -312,9 +328,9 @@ type BrokerStatus struct {
 }
 
 func (s *Store) GetAllBrokerStatuses() (map[string]BrokerStatus, error) {
-	query := `SELECT broker_id, MAX(sent_at) as last_sent,
-		(SELECT status FROM removal_requests r2 WHERE r2.broker_id = r.broker_id ORDER BY sent_at DESC LIMIT 1),
-		COUNT(*) FROM removal_requests r GROUP BY broker_id`
+	query := `SELECT broker_id, sent_at,
+		status,
+		(SELECT COUNT(*) FROM removal_requests r2 WHERE r2.broker_id = r.broker_id) FROM removal_requests r WHERE id = (SELECT id FROM removal_requests r3 WHERE r3.broker_id = r.broker_id ORDER BY sent_at DESC, id DESC LIMIT 1)`
 
 	rows, err := s.db.Query(query)
 	if err != nil {

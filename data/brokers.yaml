@@ -10,7 +10,7 @@ brokers:
       name: BeenVerified
       email: privacy@beenverified.com
       website: https://www.beenverified.com
-      opt_out_url: https://www.beenverified.com/app/optout/search
+      opt_out_url: https://www.beenverified.com/svc/optout/search/comprehensive_optouts
       region: us
       category: people-search
     - id: whitepages
@@ -24,7 +24,7 @@ brokers:
       name: Intelius
       email: privacy@intelius.com
       website: https://www.intelius.com
-      opt_out_url: https://www.intelius.com/opt-out
+      opt_out_url: https://suppression.peopleconnect.us/login
       region: us
       category: people-search
     - id: truepeoplesearch
@@ -59,14 +59,14 @@ brokers:
       name: Instant Checkmate
       email: privacy@instantcheckmate.com
       website: https://www.instantcheckmate.com
-      opt_out_url: https://www.instantcheckmate.com/opt-out
+      opt_out_url: https://suppression.peopleconnect.us/login
       region: us
       category: people-search
     - id: truthfinder
       name: TruthFinder
       email: privacy@truthfinder.com
       website: https://www.truthfinder.com
-      opt_out_url: https://www.truthfinder.com/opt-out
+      opt_out_url: https://suppression.peopleconnect.us/login
       region: us
       category: people-search
     - id: mylife
@@ -87,7 +87,7 @@ brokers:
       name: ZabaSearch
       email: privacy@zabasearch.com
       website: https://www.zabasearch.com
-      opt_out_url: https://www.zabasearch.com/block_records
+      opt_out_url: https://suppression.peopleconnect.us/
       region: us
       category: people-search
     - id: publicrecordsnow
@@ -107,7 +107,7 @@ brokers:
       name: Addresses.com
       email: privacy@addresses.com
       website: https://www.addresses.com
-      opt_out_url: https://www.addresses.com/optout.php
+      opt_out_url: https://suppression.peopleconnect.us/
       region: us
       category: people-search
     - id: advancedbackgroundchecks
@@ -134,7 +134,7 @@ brokers:
       name: Acxiom
       email: consumeradvo@acxiom.com
       website: https://www.acxiom.com
-      opt_out_url: https://isapps.acxiom.com/optout/optout.aspx
+      opt_out_url: https://www.acxiom.com/optout/
       region: global
       category: marketing
     - id: epsilon
@@ -252,7 +252,7 @@ brokers:
       name: NeighborWho
       email: privacy@neighborwho.com
       website: https://neighborwho.com
-      opt_out_url: https://neighborwho.com/remove
+      opt_out_url: https://www.neighborwho.com/faq/privacy/
       region: us
       category: people-search
     - id: centeda
@@ -300,7 +300,7 @@ brokers:
       name: 33ACROSS Inc
       email: privacy@33across.com
       website: https://www.33across.com/
-      opt_out_url: https://www.33across.com/wp-content/uploads/2020/04/33Across-CCPA-Notice-Collection-Policy_US.pdf
+      opt_out_url: https://udp.33across.com/udp_opt_out
       region: us
       category: marketing
     - id: 4c-insights
@@ -354,7 +354,7 @@ brokers:
       name: Accurate Append Inc.
       email: support@accurateappend.com
       website: https://www.accurateappend.com/
-      opt_out_url: https://clients.accurateappend.com/Public/OptOut
+      opt_out_url: https://clients.accurateappend.com/public/optout/capture
       region: us
       category: marketing
     - id: ace-agents
@@ -581,7 +581,7 @@ brokers:
       name: Anteriad
       email: jhiggleton@anteriad.com
       website: https://www.anteriad.com/
-      opt_out_url: https://privacyportal.onetrust.com/webform/e32c5e49-85c5-4969-bfa8-8cde49952e1f/6034339d-69de-41fc-829f-7b8b51d9fabe
+      opt_out_url: https://anteriad.com/privacy-portal
       region: us
       category: marketing
     - id: apihub
@@ -835,7 +835,6 @@ brokers:
       name: Blue Action
       email: info@blueaction.io
       website: https://www.blueaction.io/
-      opt_out_url: https://my.datasubject.com/16CV6iU2K7qFU3Poy/33263
       region: us
       category: marketing
     - id: blue-hill-marketing-solutions
@@ -1075,7 +1074,7 @@ brokers:
       name: Clay Labs LLC
       email: privacy@clay.com
       website: https://www.clay.com/
-      opt_out_url: https://docs.google.com/forms/d/e/1FAIpQLSeAsU1U-AJfhqzDx6-6eVcyQ_kBD1J9cw1y0huQiS-HCkRf0Q/viewform?usp=send_form
+      opt_out_url: https://app.clay.com/privacy/request
       region: us
       category: marketing
     - id: clearcompany
@@ -1322,7 +1321,7 @@ brokers:
       name: Datadelivers LLC
       email: supplier@datadelivers.com
       website: https://www.datadelivers.com/
-      opt_out_url: https://datadelivers.com/unsubscribe/
+      opt_out_url: https://datadelivers.com/do-not-sell-or-share-personal-information
       region: us
       category: marketing
     - id: datadojo-cdp
@@ -1507,7 +1506,7 @@ brokers:
       name: Digital Media Solutions, LLC
       email: tax@dmsgroup.com
       website: https://www.digitalmediasolutions.com/
-      opt_out_url: https://dmsunsub.io/
+      opt_out_url: https://dms-privacy.my.onetrust.com/webform/506f8b15-11ff-4f18-95fa-48ff903e623f/4268d0f0-bd98-4afb-b33a-a7a922ae182a
       region: us
       category: marketing
     - id: digital-safety-products
@@ -1593,7 +1592,7 @@ brokers:
       name: DT Client Services, LLC
       email: legal@thedatatrust.com
       website: https://www.thedatatrust.com/
-      opt_out_url: https://thedatatrust.com/do-not-sell-my-personal-information/
+      opt_out_url: https://thedatatrust.com/your-privacy-choices/
       region: us
       category: marketing
     - id: dtn
@@ -1732,7 +1731,7 @@ brokers:
       name: Erepublic LLC
       email: privacy@erepublic.com
       website: https://www.erepublic.com/
-      opt_out_url: https://erepublic.secure.force.com/PrivacyRequest/
+      opt_out_url: https://erepublic.my.salesforce-sites.com/PrivacyRequest/
       region: us
       category: marketing
     - id: evorra
@@ -1759,7 +1758,8 @@ brokers:
       name: EXPLORIUM Inc
       email: oshrat@explorium.ai
       website: https://www.explorium.ai/
-      opt_out_url: https://www.explorium.ai/do-not-sell-my-personal-information/
+      opt_out_url: https://www.explorium.ai/privacy/
+      disabled: true
       region: us
       category: marketing
     - id: exponential-interactive
@@ -1827,7 +1827,7 @@ brokers:
       name: Fifty Technology Ltd
       email: privacy@fifty.io
       website: https://www.fifty.io/
-      opt_out_url: https://www.fifty.io/opt-out
+      opt_out_url: https://fifty.io/opt-out
       region: us
       category: marketing
     - id: findem
@@ -2349,7 +2349,7 @@ brokers:
       name: Infofree.Com LLC
       email: accounting@infofree.com
       website: https://www.infofree.com/
-      opt_out_url: https://privacycompliance.biz/databaseusa-opt-out-process/
+      opt_out_url: https://infofree.com/privacy-policy/
       region: us
       category: marketing
     - id: infogroup
@@ -2363,7 +2363,7 @@ brokers:
       name: INFOMATICS LLC
       email: llcinfomatics@gmail.com
       website: https://www.privatereports.com/
-      opt_out_url: https://www.privatereports.com/optOut/name/landing
+      opt_out_url: https://www.privatereports.com/api/helper/optOutLight/search
       region: us
       category: marketing
     - id: infopay
@@ -2728,7 +2728,7 @@ brokers:
       name: LEADIQ Inc
       email: accounting@leadiq.com
       website: https://www.leadiq.com/
-      opt_out_url: https://privacy.leadiq.com/privacy-center
+      opt_out_url: https://leadiq.com/request-removal
       region: us
       category: marketing
     - id: leadloft
@@ -3297,7 +3297,7 @@ brokers:
       name: DUN & BRADSTREET Inc
       email: privacy@netwisedata.com
       website: https://www.dnb.com/
-      opt_out_url: https://www.netwisedata.com/consumer-privacy
+      opt_out_url: https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082
       region: us
       category: marketing
     - id: new-england-list-services
@@ -3437,7 +3437,7 @@ brokers:
       name: Optimal Fusion
       email: dataprotectionofficer@optimalfusion.com
       website: https://www.optimalfusion.com/
-      opt_out_url: https://www.optimalfusion.com/adpreferences/
+      opt_out_url: https://optimalfusion.com/do-not-sell-my-personal-information/
       region: us
       category: marketing
     - id: oracle-america
@@ -3451,7 +3451,7 @@ brokers:
       name: Orgio, Inc.
       email: privacy@theorg.com
       website: https://www.theorg.com/
-      opt_out_url: https://www.theorg.com/do-not-sell
+      opt_out_url: https://theorg.com/opt-out
       region: us
       category: marketing
     - id: origin8
@@ -3567,7 +3567,7 @@ brokers:
       name: People Data Labs, Inc.
       email: privacy@peopledatalabs.com
       website: https://www.peopledatalabs.com/
-      opt_out_url: https://privacy.peopledatalabs.com/policies?name=privacy-center#people-data-labs-privacy-center
+      opt_out_url: https://www.peopledatalabs.com/do-not-sell-or-share
       region: us
       category: marketing
     - id: peoplefindersdaas
@@ -3707,7 +3707,7 @@ brokers:
       name: PRIVATE RECORDS LLC
       email: support@privaterecords.net
       website: https://www.privaterecords.net/
-      opt_out_url: https://www.privaterecords.net/optOut/name/landing
+      opt_out_url: https://www.privaterecords.net/api/helper/optOutLight/search
       region: us
       category: marketing
     - id: privco-media
@@ -4391,7 +4391,7 @@ brokers:
       name: Spy Dialer, Inc.
       email: info@spydialer.com
       website: https://www.spydialer.com/
-      opt_out_url: https://www.spydialer.com/Consumers/
+      opt_out_url: https://www.spydialer.com/optout
       region: us
       category: marketing
     - id: stackadapt
@@ -4617,7 +4617,7 @@ brokers:
       name: The People Searchers LLC
       email: support@peoplesearcher.com
       website: https://www.peoplesearcher.com/
-      opt_out_url: https://www.peoplesearcher.com/optOut/name/landing
+      opt_out_url: https://www.peoplesearcher.com/api/helper/optOutLight/search
       region: us
       category: marketing
     - id: throtle
@@ -4712,7 +4712,7 @@ brokers:
       name: TRUTH NOW LLC
       email: support@checksecrets.com
       website: https://www.checksecrets.com/
-      opt_out_url: https://www.checksecrets.com/optOut/name/landing.
+      opt_out_url: https://www.checksecrets.com/api/helper/optOutLight/search
       region: us
       category: marketing
     - id: tsg-holdco
@@ -4726,7 +4726,7 @@ brokers:
       name: Tunnl, LLC
       email: info@tunnldata.com
       website: https://www.tunnldata.com/
-      opt_out_url: https://www.tunnldata.com/privacy-policy#Universal-Opt-Out-Mechanisms
+      opt_out_url: https://privacy.tunnldata.com/
       region: us
       category: marketing
     - id: twine-data
@@ -4974,7 +4974,7 @@ brokers:
       name: WE INFORM LLC
       email: support@weinform.org
       website: https://www.weinform.org/
-      opt_out_url: https://www.weinform.org/optOut/name/landing
+      opt_out_url: https://www.weinform.org/api/helper/optOutLight/search
       region: us
       category: marketing
     - id: west-publishing
@@ -5021,7 +5021,7 @@ brokers:
       name: WINR Data B.V.
       email: privacy@winrdata.com
       website: https://www.winrdata.com/
-      opt_out_url: https://privacyportal-au.onetrust.com/webform/ad3cafad-4bf2-4d22-951f-57cc1fd05690/5fa8f2da-0508-42a6-bbc7-9b031898d10c
+      opt_out_url: https://privacy.winrcorp.com/
       region: us
       category: marketing
     - id: wisdom-media-group

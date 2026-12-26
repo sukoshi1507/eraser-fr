@@ -1,50 +1,18 @@
-To Whom It May Concern at {{.BrokerName}},
+À l’attention du service chargé de la protection des données de {{.BrokerName}},
 
-I am writing to exercise my right to erasure under Article 17 of the General Data Protection Regulation (GDPR). I request that you delete all personal data you hold about me.
+Madame, Monsieur,
 
-PERSONAL IDENTIFICATION:
-- Full Name: {{.FullName}}
-- Email Address: {{.Email}}
-{{- if .Address}}
-- Address: {{.Address}}
-{{- end}}
-{{- if .City}}
-- City: {{.City}}
-{{- end}}
-{{- if .State}}
-- State/Province: {{.State}}
-{{- end}}
-{{- if .ZipCode}}
-- Postal Code: {{.ZipCode}}
-{{- end}}
-{{- if .Country}}
-- Country: {{.Country}}
-{{- end}}
-{{- if .Phone}}
-- Phone: {{.Phone}}
-{{- end}}
-{{- if .DateOfBirth}}
-- Date of Birth: {{.DateOfBirth}}
-{{- end}}
+En application de l’article 21, paragraphes 2 et 3, du RGPD, je m’oppose à l’utilisation de mes données personnelles à des fins de prospection, y compris au profilage lié à cette prospection.
 
-LEGAL BASIS:
-Under Article 17 of the GDPR, I have the right to obtain the erasure of personal data concerning me without undue delay where:
-- The personal data is no longer necessary for the purposes for which it was collected
-- I withdraw my consent and there is no other legal ground for the processing
-- I object to the processing and there are no overriding legitimate grounds
-- The personal data has been unlawfully processed
+Au titre de l’article 17, paragraphe 1, point c), je demande l’effacement des données traitées à ces fins, sous réserve des exceptions prévues par le règlement.
 
-REQUEST:
-1. Delete all personal information you hold about me from your databases
-2. Remove my information from any data broker networks or partner sharing arrangements
-3. Confirm the deletion in writing within 30 days as required by GDPR
+Pour retrouver les données concernées :
+Nom et prénom : {{.LastName}} {{.FirstName}}
+Adresse électronique : {{.Email}}
 
-Please note that under Article 12 of the GDPR, you are required to respond to this request within one month. Failure to comply may result in a complaint to the relevant supervisory authority.
+Merci de me confirmer les mesures prises et de notifier l’effacement aux destinataires concernés dans les conditions prévues à l’article 19. Si vous devez conserver certaines données, merci de préciser lesquelles, pour quel motif et pour quelle durée.
 
-If you require any additional information to verify my identity or locate my records, please contact me at {{.Email}}.
+En cas de refus, je vous remercie de m’en communiquer les raisons et de m’indiquer les voies de recours disponibles, conformément à l’article 12.
 
-Thank you for your prompt attention to this matter.
-
-Sincerely,
+Cordialement,
 {{.FullName}}
-{{.Date}}

@@ -117,7 +117,7 @@ func Load(path string) (*Config, error) {
 	}
 
 	if cfg.Options.Template == "" {
-		cfg.Options.Template = "generic"
+		cfg.Options.Template = "gdpr"
 	}
 	if cfg.Options.RateLimitMs == 0 {
 		cfg.Options.RateLimitMs = defaultRateLimitMs

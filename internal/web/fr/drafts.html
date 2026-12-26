@@ -1,0 +1,87 @@
+{{template "top" .}}
+{{$d := .Draft}}
+<main class="drafts">
+<small>DEMANDES D’INFORMATION · RGPD</small>
+<div class="draft-heading"><h1>Mes brouillons</h1>
+<a id="openOverview" class="primary" href="/brouillons/apercu?lang={{$d.Lang}}">Aperçu des 4 brouillons →</a></div>
+<p>Quatre messages pour sept sites. Ils demandent la marche à suivre avant toute demande d’effacement.</p>
+<div class="desk">
+<aside>
+<div class="panel recipients">
+{{range .Drafts}}
+<a href="/brouillons/{{.ID}}{{if eq $d.Lang "en"}}?lang=en{{end}}" {{if eq .ID $d.ID}}aria-current="page"{{end}}>
+<strong>{{.Name}}</strong><span>{{.To}}</span>
+{{if gt (len .Sites) 1}}<span>4 annuaires regroupés</span>{{end}}
+</a>
+{{end}}
+</div>
+{{if not (or .Review (eq $d.State "sent") (eq $d.State "sending"))}}
+<section class="panel signature-panel">
+<label for="signature">Ma signature</label>
+<p id="signatureHelp">Pour les quatre brouillons en français et en anglais. La formule de politesse est déjà incluse. Toute sauvegarde applique cette signature.</p>
+<textarea form="editInquiry" name="signature" id="signature" rows="3" maxlength="500" aria-describedby="signatureHelp" placeholder="Prénom et nom">{{.Signature.Value}}</textarea>
+<input form="editInquiry" type="hidden" name="signatureRevision" value="{{.Signature.Revision}}">
+<div class="actions">
+<button form="editInquiry" type="submit" name="action" value="signature">Appliquer aux brouillons</button>
+{{if .Signature.Value}}<button form="editInquiry" type="submit" name="action" value="clearSignature" class="link">Retirer la signature</button>{{end}}
+</div>
+{{if .SignatureSaved}}<p role="status">{{if .Signature.Value}}Signature enregistrée.{{else}}Signature retirée.{{end}} Aucun envoi.</p>{{end}}
+</section>
+{{end}}
+<p>Les destinataires correspondent aux contacts de repli vérifiés. Chaque langue conserve ses modifications. Ces messages sont exclus des envois groupés.</p>
+</aside>
+<article class="panel editor">
+<div class="draft-heading">
+<small>{{if eq $d.State "sent"}}ENVOYÉ{{else if eq $d.State "sending"}}ENVOI À VÉRIFIER{{else if eq $d.State "failed"}}ENVOI NON CONFIRMÉ{{else if .Review}}RELECTURE{{else}}BROUILLON LOCAL{{end}}</small>
+<div class="draft-language" role="group" aria-label="Langue du message">
+<a href="/brouillons/{{$d.ID}}{{if .Review}}/relire{{end}}?lang=fr" lang="fr" {{if eq $d.Lang "fr"}}aria-current="true"{{end}}>Français</a>
+<a href="/brouillons/{{$d.ID}}{{if .Review}}/relire{{end}}?lang=en" lang="en" {{if eq $d.Lang "en"}}aria-current="true"{{end}}>English</a>
+</div>
+</div>
+<h2>{{$d.Name}}</h2>
+<p>À <strong>{{$d.To}}</strong></p>
+{{if .OtherLocked}}<p class="hint">L’autre version est déjà envoyée ou en cours d’envoi. Un second envoi est bloqué.</p>{{end}}
+{{if eq $d.State "failed"}}<p class="hint">Vérifiez votre dossier d’envoi avant de réessayer. Enregistrez à nouveau le message pour le relire.</p>{{end}}
+{{if or .Review (eq $d.State "sent") (eq $d.State "sending")}}
+{{if .From}}<p>De {{.From}}</p>{{end}}
+<h3 lang="{{$d.Lang}}">{{$d.Subject}}</h3>
+<pre id="inquiryText" lang="{{$d.Lang}}">{{$d.Body}}</pre>
+{{if eq $d.State "sending"}}<p>Envoi en cours ou interrompu. Consultez votre messagerie avant toute autre démarche.</p>
+{{else if ne $d.State "sent"}}
+<div class="actions">
+<a href="/brouillons/{{$d.ID}}?lang={{$d.Lang}}">Modifier</a>
+<a href="/brouillons/{{$d.ID}}/export?lang={{$d.Lang}}&amp;revision={{$d.Revision}}">Télécharger le brouillon (.eml)</a>
+</div>
+{{if .Unsigned}}<p class="hint">Complétez la signature entre crochets avant l’envoi.</p>{{end}}
+{{if not .From}}<p>Pour envoyer depuis Eraser, <a href="/setup">configurez la messagerie</a>.</p>{{end}}
+{{if and .From (not .OtherLocked) (not .Unsigned) (eq $d.State "draft")}}
+<form method="post" action="/brouillons/{{$d.ID}}/envoyer?lang={{$d.Lang}}" class="confirm-send">
+{{template "token" .}}
+<input type="hidden" name="revision" value="{{$d.Revision}}">
+<input type="hidden" name="language" value="{{$d.Lang}}">
+<input type="hidden" name="from" value="{{.From}}">
+<input type="hidden" name="to" value="{{$d.To}}">
+<label><input type="checkbox" required name="confirm" value="yes"> Je confirme l’envoi de cette version en {{.Language}} à {{$d.To}}.</label>
+<button class="primary">Envoyer ce message</button>
+</form>
+{{end}}
+{{end}}
+{{else}}
+<form method="post" action="/brouillons/{{$d.ID}}?lang={{$d.Lang}}" id="editInquiry">
+{{template "token" .}}
+<input type="hidden" name="revision" value="{{$d.Revision}}">
+<label for="inquirySubject">Objet</label>
+<input id="inquirySubject" lang="{{$d.Lang}}" name="subject" required maxlength="200" value="{{$d.Subject}}">
+<label for="inquiryBody">Message</label>
+{{if .Personal}}<p class="hint">La fin de ce message reste personnalisée. Pour utiliser la signature commune, placez <strong>{{.Placeholder}}</strong> seul sur la dernière ligne.</p>{{end}}
+<textarea id="inquiryBody" lang="{{$d.Lang}}" name="body" required maxlength="14000" rows="16" spellcheck="true">{{print "\n"}}{{$d.Body}}</textarea>
+<div class="actions"><button name="action" value="save">Enregistrer</button><button name="action" value="review" class="primary">Enregistrer et relire →</button>
+<button hidden id="saveOverview" type="submit" name="action" value="overview">Enregistrer et ouvrir l’aperçu</button>
+<button hidden id="switchLanguage" name="action" value="switch" type="submit">Enregistrer et changer de langue</button></div>
+<p id="editState" role="status">{{if .Saved}}Modifications enregistrées sur cet appareil.{{else if $d.Revision}}Version enregistrée localement.{{else}}Pensez à compléter votre signature.{{end}} Aucun envoi à cette étape.</p>
+</form>
+{{end}}
+</article>
+</div>
+</main>
+{{template "bottom" .}}

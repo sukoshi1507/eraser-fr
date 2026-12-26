@@ -1,0 +1,63 @@
+{{template "top" .}}
+<main class="overview" id="overview">
+<div class="draft-heading">
+<small>RELECTURE · AUCUN ENVOI</small>
+<div class="draft-language" role="group" aria-label="Langue des quatre messages">
+<a href="/brouillons/apercu?lang=fr" lang="fr" {{if eq .Lang "fr"}}aria-current="true"{{end}}>Français</a>
+<a href="/brouillons/apercu?lang=en" lang="en" {{if eq .Lang "en"}}aria-current="true"{{end}}>English</a>
+</div>
+</div>
+<div class="draft-heading"><h1>Aperçu des 4 brouillons</h1>
+<div class="draft-heading"><a id="exportPDF" href="/brouillons/apercu.pdf?lang={{.Lang}}">Télécharger le PDF ↓</a>
+<a id="exportZIP" href="/brouillons/apercu.zip?lang={{.Lang}}">ZIP non chiffré ↓</a></div></div>
+<p>Vérifiez les messages en {{if eq .Lang "en"}}anglais{{else}}français{{end}} pour les sept sites. Cette page est en lecture seule.</p>
+<details class="panel zip-protection">
+<summary> Télécharger un ZIP protégé par mot de passe · 4 EML + PDF</summary>
+<p id="zipHelp">Choisissez une phrase de passe unique de 12 à 256 caractères. Eraser ne la conserve pas. Pour ouvrir les fichiers, utilisez un logiciel compatible ZIP AES-256, comme 7-Zip. Les noms de fichiers restent visibles et sont numérotés pour masquer les destinataires.</p>
+<form id="encryptedZIP" method="post" action="/brouillons/apercu-chiffre.zip?lang={{.Lang}}" autocomplete="off">
+{{template "token" .}}
+<label>Mot de passe<input name="password" type="password" minlength="12" maxlength="256" required autocomplete="new-password" aria-describedby="zipHelp"></label>
+<label>Confirmer le mot de passe<input name="confirmation" type="password" minlength="12" maxlength="256" required autocomplete="new-password"></label>
+<button class="primary" type="submit">Télécharger le ZIP chiffré ↓</button>
+</form>
+</details>
+<div class="desk">
+<aside>
+<section class="panel recipients">
+<h2>Destinataires</h2>
+{{range .Messages}}
+<a href="#message-{{.ID}}"><strong>{{.Name}}</strong><span>{{.To}}</span></a>
+{{end}}
+</section>
+<section class="panel overview-summary">
+<h2>Signature commune</h2>
+{{if .Signature}}<div class="signature-text">{{.Signature}}</div>{{else}}<p>Aucune signature enregistrée.</p>{{end}}
+{{if .Missing}}<p class="attention">{{.Missing}} signature{{if gt .Missing 1}}s{{end}} à compléter</p>{{end}}
+{{if .Personal}}<p>{{.Personal}} fin{{if gt .Personal 1}}s{{end}} de message à vérifier</p>{{end}}
+{{range .Messages}}{{if not (or (eq .State "sent") (eq .State "sending"))}}<a href="/brouillons/{{.ID}}?lang={{$.Lang}}#signature">Modifier la signature</a>{{break}}{{end}}{{end}}
+</section>
+<section class="panel overview-summary"><h2>Expéditeur</h2>
+{{if .From}}{{.From}}{{else}}Messagerie non configurée{{end}}</section>
+</aside>
+<div class="overview-messages">
+{{range .Messages}}
+<article class="panel" id="message-{{.ID}}">
+<div class="draft-heading">
+<small>{{.Name}} · {{if eq $.Lang "fr"}}FR{{else}}EN{{end}}</small>
+{{if eq .State "sent"}}<strong>Envoyé</strong>{{else if eq .State "sending"}}<strong>Envoi à vérifier</strong>{{else}}
+<a href="/brouillons/{{.ID}}?lang={{$.Lang}}" aria-label="Modifier le brouillon pour {{.Name}}">Modifier</a>
+{{end}}
+</div>
+<p>À <strong>{{.To}}</strong></p>
+{{if or (eq .OtherState "sent") (eq .OtherState "sending")}}<p class="attention">L’autre version est envoyée ou en cours d’envoi.</p>{{end}}
+{{if eq .State "failed"}}<p class="attention">Envoi non confirmé. Vérifiez votre messagerie.</p>{{end}}
+<h2 lang="{{.Lang}}">{{.Subject}}</h2>
+<pre lang="{{.Lang}}">{{.Body}}</pre>
+<div class="draft-heading"><span class="{{if .NeedsCheck}}attention{{else}}signed{{end}}">{{.SignatureLabel}}</span>
+<a href="#overview">Haut de page ↑</a></div>
+</article>
+{{end}}
+</div>
+</div>
+</main>
+{{template "bottom" .}}

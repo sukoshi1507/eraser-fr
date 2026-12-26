@@ -32,6 +32,7 @@ func sanitizeBroker(b *Broker) {
 }
 
 type Broker struct {
+	Disabled bool `yaml:"disabled,omitempty"` // Retain history for discontinued services.
 	ID          string   `yaml:"id"`
 	Name        string   `yaml:"name"`
 	Email       string   `yaml:"email"`
@@ -106,7 +107,7 @@ func (db *BrokerDatabase) Filter(regions []string, excluded []string) []Broker {
 
 	var result []Broker
 	for _, b := range db.Brokers {
-		if excludedSet[strings.ToLower(b.ID)] || excludedSet[strings.ToLower(b.Name)] {
+		if b.Disabled || excludedSet[strings.ToLower(b.ID)] || excludedSet[strings.ToLower(b.Name)] {
 			continue
 		}
 		if len(regionSet) > 0 {

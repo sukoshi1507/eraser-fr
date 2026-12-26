@@ -35,7 +35,7 @@ email:
 
 options:
   # Template to use: "gdpr", "ccpa", or "generic"
-  template: generic
+  template: gdpr
 
   # Delay between emails in milliseconds (avoid spam filters)
   rate_limit_ms: 2000

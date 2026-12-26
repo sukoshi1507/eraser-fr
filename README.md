@@ -1,304 +1,99 @@
-# Eraser
+# Eraser · Mes démarches RGPD
 
-Take back your privacy. Eraser sends data removal requests to 750+ data brokers on your behalf—for free.
+Eraser est une application locale en français pour trouver comment contacter un organisme, préparer une demande d’effacement ou d’opposition à la prospection et suivre ses démarches. Elle privilégie les procédures françaises et européennes.
 
-You know those sites like Spokeo, BeenVerified, and Whitepages that have your home address, phone number, and family members' names? They're called data brokers, and there are hundreds of them. Services like Incogni and DeleteMe charge $100+/year to send opt-out requests to these companies. Eraser does the same thing, but it's open source and completely free.
+**Vous pouvez consulter l’annuaire, rédiger les quatre brouillons bilingues et les exporter sans configurer de messagerie.**
 
-### What to Expect
+[Installation](#installation) · [Guide détaillé](VERSION-FR.md) · [Sources et audit des liens](ANNOTATIONS.md) · [Contribuer](#contribuer)
 
-**The good:** Eraser automatically sends removal request emails to 750+ data brokers. Many brokers process these requests automatically—you send the email, they remove your data, done.
+![Annuaire d’Eraser filtré sur la France, avec les démarches proposées pour Criteo et PagesBlanches](docs/annuaire-fr.png)
 
-**The reality:** Some brokers require additional steps. They might send you a confirmation link to click, ask you to fill out a form on their website, or request identity verification. Eraser tracks these responses and shows you exactly what needs manual attention.
+## Installation
 
-**The bottom line:** You're not paying $100+/year, and you're taking real action to protect your privacy. Even with some manual steps, Eraser handles the heavy lifting and gives you a fighting chance against the data broker industry.
+Installez [Go](https://go.dev/dl/) avec la sélection automatique de la chaîne de compilation activée. Le fichier [go.mod](go.mod) indique la version cible. Chrome ou Chromium est nécessaire pour produire le PDF, y compris dans les archives ZIP.
 
----
+Téléchargez et décompressez ce dépôt, ou clonez-le avec Git. Ouvrez un terminal à la racine du projet, dans le dossier contenant `go.mod` et `data/`.
 
-## The Easy Way (Web Interface)
-
-If you're not comfortable with command-line tools, Eraser has a visual interface that runs in your web browser.
-
-### What You'll Need
-
-1. **Go** installed on your computer ([download here](https://go.dev/dl/))
-2. A **Gmail account** to send emails from (with an App Password—setup instructions below)
-
-### Getting Started
-
-**Step 1: Download Eraser**
-
-Open your terminal (on Mac, search for "Terminal"; on Windows, use PowerShell) and run:
-
-```bash
-git clone https://github.com/eraser-privacy/eraser.git
-cd eraser
+```sh
 go build -o eraser ./cmd/eraser
-```
-
-**Step 2: Start the Web Interface**
-
-```bash
 ./eraser serve
 ```
 
-Open your browser and go to `http://localhost:8080`
+Sous Windows, utilisez `go build -o eraser.exe ./cmd/eraser` puis `.\eraser.exe serve`.
 
-**Step 3: Complete the Setup Wizard**
+Ouvrez [http://localhost:8080](http://localhost:8080). Le serveur écoute sur `127.0.0.1`. Si le port est occupé, lancez `./eraser serve --port 8081` et ouvrez [localhost:8081](http://localhost:8081). Pour arrêter le serveur, utilisez **Ctrl+C**.
 
-The wizard walks you through entering your personal information (the data brokers need this to find your records) and setting up email. Just follow the prompts.
+> [!IMPORTANT]
+> Si vous avez déjà utilisé Eraser, vérifiez avant de redémarrer si un envoi groupé est en attente dans `~/.eraser/pending_job.json`. Le serveur peut le reprendre automatiquement lorsque la messagerie est configurée. Les quatre brouillons de demande de procédure sont exclus des envois groupés.
 
-**Step 4: Send Removal Requests**
+## Première démarche
 
-From the dashboard, you can:
-- Browse the list of 750+ data brokers
-- Send requests one at a time or in bulk
-- Track which requests have been sent and their status
+1. Dans l’[annuaire](http://localhost:8080/), recherchez un organisme ou sélectionnez **France** ou **Europe (France incluse)**.
+2. Choisissez **Consulter** pour trouver une démarche sur le site de l’organisme, ou **Aperçu** pour relire une demande par courriel. Vérifiez le destinataire et la source avant de communiquer des données personnelles.
+3. Si la procédure reste incertaine, consultez les [brouillons de demande d’information](http://localhost:8080/brouillons). Ils demandent comment exercer vos droits, sans solliciter de recherche nominative ni d’effacement immédiat.
+4. Si vous choisissez d’envoyer depuis l’interface française, configurez la messagerie et confirmez chaque message individuellement. L’[historique](http://localhost:8080/#suivi) suit les tentatives d’envoi des demandes d’effacement. Les quatre demandes d’information ont leur propre suivi dans **Brouillons**.
 
-That's it. The whole process takes about 10 minutes to set up, and then Eraser handles the rest.
+Un courriel envoyé ne confirme pas la suppression des données. Les démarches réalisées sur un site externe restent à suivre auprès de l’organisme.
 
-### Setting Up Gmail
+## Brouillons et exports
 
-Eraser uses your Gmail account to send removal requests. You'll need to create an "App Password" (Google doesn't allow third-party apps to use your regular password).
+Les quatre messages couvrent sept sites. Le premier regroupe AdvancedBackgroundChecks, FastPeopleSearch, SearchPeopleFree et USPhoneBook. Les trois autres sont destinés à Blue Action, MyLife et Nuwber.
 
-**One-time setup (takes 2 minutes):**
+Choisissez **Français** ou **English**, modifiez l’objet et le texte, puis renseignez **Ma signature**. Chaque langue conserve ses propres modifications. La signature commune s’applique aux deux langues et préserve les fins de message personnalisées.
 
-1. Go to your [Google Account](https://myaccount.google.com)
-2. Enable **2-Factor Authentication** if you haven't already (Security → 2-Step Verification)
-3. Go to [App Passwords](https://myaccount.google.com/apppasswords)
-4. Select "Mail" and your device, then click "Generate"
-5. Copy the 16-character password (looks like `xxxx xxxx xxxx xxxx`)
+L’[aperçu global](http://localhost:8080/brouillons/apercu) permet de contrôler les destinataires, les textes et les signatures avant de télécharger les versions enregistrées.
 
-That's the password you'll use in Eraser's setup wizard. Your regular Gmail password won't work.
+| Export | Contenu |
+| --- | --- |
+| EML individuel | Un brouillon à ouvrir dans un logiciel de messagerie, depuis l’écran de relecture |
+| PDF | Les quatre messages au format A4, chacun sur une nouvelle page |
+| ZIP non chiffré | Les quatre fichiers `.eml` et le PDF |
+| ZIP protégé par mot de passe | Les cinq fichiers chiffrés en AES-256, avec des noms de messages numérotés |
 
-**Daily sending limits:** Gmail allows ~500 emails per day. Eraser automatically chunks large sends across multiple days (250/day to stay safe) so you don't hit rate limits.
+Pour le ZIP protégé, saisissez deux fois une phrase de passe de 12 à 256 caractères. Eraser ne la conserve pas. Gardez-la séparément et utilisez un lecteur compatible comme [7-Zip](https://www.7-zip.org/). Les noms et les tailles des fichiers restent visibles. **Aucun export ne déclenche d’envoi.**
 
----
+## Données locales
 
-## For Developers: CLI Usage
+| Emplacement par défaut | Contenu |
+| --- | --- |
+| `~/.eraser/config.yaml` | Profil et paramètres de messagerie, dont le mot de passe d’application en clair si configuré |
+| `~/.eraser/history.db` | Base SQLite contenant l’historique, les brouillons modifiés et la signature en clair |
+| `~/.eraser/pending_job.json` | État d’un éventuel envoi groupé interrompu |
 
-If you prefer the command line, Eraser has a full CLI.
+Le chiffrement protège uniquement l’archive choisie. Gardez les fichiers locaux, les exports et les captures contenant des données personnelles hors de votre dépôt Git. Pour partager un exemple de configuration, utilisez [config.example.yaml](config.example.yaml).
 
-### Installation
+L’interface avancée en anglais et la commande `send` proposent aussi des envois groupés. Pour simuler une campagne en ligne de commande, utilisez `./eraser send --dry-run`.
 
-```bash
-git clone https://github.com/eraser-privacy/eraser.git
-cd eraser
+## Annuaire et sources
+
+L’interface française réunit **957 fiches**, dont **195 fiches européennes** (France incluse) et **57 fiches classées en France**. Ce total comprend des annuaires, des prestataires publicitaires et des services de données professionnelles. Les 193 fiches ajoutées pour des démarches manuelles restent hors des listes de diffusion.
+
+L’[audit documenté](ANNOTATIONS.md) porte sur 77 fiches dont les liens divergeaient entre les sources. Dix-huit ont fait l’objet d’un second contrôle. Sept restent à vérifier. Une page accessible ne garantit ni le fonctionnement du formulaire ni la prise en charge d’une demande.
+
+Le filtre géographique indique le marché identifié. Vérifiez la situation de l’organisme avant d’utiliser un modèle. Pour consulter les textes de référence, voir [les droits des personnes sur le site de la CNIL](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3).
+
+## Contribuer
+
+Pour signaler un lien obsolète, indiquez le nom de l’organisme, le pays, la page officielle et la date de vérification. Retirez les données personnelles de vos exemples et captures.
+
+| Fichier | Rôle |
+| --- | --- |
+| [data/brokers.yaml](data/brokers.yaml) | Annuaire historique |
+| [data/europe.json](data/europe.json) | Fiches européennes, procédures et sources |
+| [data/audit.json](data/audit.json) | Contrôles de liens et décisions |
+| [internal/web/fr/drafts.json](internal/web/fr/drafts.json) | Modèles des quatre messages en français et en anglais |
+| [VERSION-FR.md](VERSION-FR.md) | Utilisation détaillée et comparaison des annuaires tiers |
+
+Après une modification, lancez les tests et recompilez l’application avant de la redémarrer.
+
+```sh
+go test ./...
+go vet ./...
 go build -o eraser ./cmd/eraser
 ```
 
-### Quick Start
+Pour tester aussi le rendu PDF avec Chrome ou Chromium, lancez `ERASER_TEST_PDF=1 go test -count=1 ./internal/web` sous Linux ou macOS. Pour produire les rapports CSV dans `tmp/`, exécutez `python3 scripts/rapports.py` avec Python 3.
 
-```bash
-# Interactive setup
-./eraser init
+## Origine et licences
 
-# Preview what would be sent (no emails go out)
-./eraser send --dry-run
-
-# Send removal requests to all brokers
-./eraser send
-
-# Check your history
-./eraser status
-```
-
-### Commands
-
-| Command | What it does |
-|---------|--------------|
-| `eraser init` | Interactive config setup |
-| `eraser send` | Send removal requests |
-| `eraser send --dry-run` | Preview without sending |
-| `eraser list-brokers` | Show all 750+ brokers |
-| `eraser status` | View history and stats |
-| `eraser status --limit 50` | Show more history |
-| `eraser add-broker` | Add a custom broker |
-| `eraser serve` | Start web interface |
-| `eraser serve -p 3000` | Web interface on custom port |
-
-### Configuration File
-
-Your config lives at `~/.eraser/config.yaml`. Here's the full schema:
-
-```yaml
-profile:
-  first_name: Jane
-  last_name: Doe
-  email: jane@example.com
-  # Optional but helps brokers find your records
-  address: "123 Main Street"
-  city: "San Francisco"
-  state: "CA"
-  zip_code: "94102"
-  country: "USA"
-  phone: "+1-555-123-4567"
-  date_of_birth: "1990-01-15"
-
-email:
-  provider: smtp
-  from: jane@gmail.com
-
-  smtp:
-    host: smtp.gmail.com
-    port: 465
-    username: jane@gmail.com
-    password: your-16-char-app-password  # From Google App Passwords
-    use_tls: true
-
-options:
-  template: generic  # or "gdpr" or "ccpa"
-  rate_limit_ms: 2000  # delay between emails
-
-  # Optional: only target specific regions
-  # regions:
-  #   - us
-  #   - global
-
-  # Optional: skip specific brokers
-  # excluded_brokers:
-  #   - spokeo
-  #   - whitepages
-```
-
-### Email Templates
-
-Eraser includes three templates:
-
-- **GDPR** — Invokes Article 17 "Right to Erasure" under EU law
-- **CCPA** — Invokes California Consumer Privacy Act rights
-- **Generic** — References multiple privacy laws, works anywhere
-
-The generic template is a good default if you're not sure.
-
-### Adding Brokers
-
-The broker database is at `data/brokers.yaml`. To add one:
-
-```yaml
-- id: example-broker
-  name: Example Broker
-  email: privacy@example.com
-  website: https://example.com
-  opt_out_url: https://example.com/optout
-  region: us  # us, eu, or global
-  category: people-search  # people-search, marketing, or background-check
-```
-
-Or use the interactive command:
-
-```bash
-./eraser add-broker
-```
-
----
-
-## Automate It with GitHub Actions
-
-Want Eraser to run automatically every month? Fork the repo and set up GitHub Actions.
-
-### Setup
-
-1. Fork this repository
-2. Go to Settings → Secrets and Variables → Actions
-3. Add these secrets:
-
-**Required:**
-| Secret | Value |
-|--------|-------|
-| `ERASER_FIRST_NAME` | Your first name |
-| `ERASER_LAST_NAME` | Your last name |
-| `ERASER_EMAIL` | Your Gmail address |
-| `ERASER_EMAIL_PROVIDER` | `smtp` |
-| `ERASER_TEMPLATE` | `gdpr`, `ccpa`, or `generic` |
-| `ERASER_SMTP_HOST` | `smtp.gmail.com` |
-| `ERASER_SMTP_PORT` | `465` |
-| `ERASER_SMTP_USERNAME` | Your Gmail address |
-| `ERASER_SMTP_PASSWORD` | Your Gmail App Password |
-
-**Optional (but recommended):**
-| Secret | Value |
-|--------|-------|
-| `ERASER_ADDRESS` | Street address |
-| `ERASER_CITY` | City |
-| `ERASER_STATE` | State |
-| `ERASER_ZIP_CODE` | ZIP code |
-| `ERASER_COUNTRY` | Country |
-| `ERASER_PHONE` | Phone number |
-
-The workflow runs on the 1st of every month. You can also trigger it manually from the Actions tab.
-
----
-
-## Security Notes
-
-- **Your config file contains personal data.** Don't commit it to git. The file is created with restricted permissions (readable only by you).
-- **Use app passwords, not your real password.** For Gmail, this is required. For other providers, it's still a good idea.
-- **Consider using a dedicated email.** This keeps your removal request activity separate from your main inbox.
-
----
-
-## Does This Actually Work?
-
-Yes, with caveats:
-
-- **Most brokers comply.** They're legally required to under GDPR (EU) and CCPA (California). Even brokers not covered by these laws often honor requests to avoid liability.
-- **Some require manual steps.** About 20-30% of brokers will respond asking you to:
-  - Click a confirmation link (Eraser detects these and shows them to you)
-  - Fill out an opt-out form on their website (Eraser tracks these as "pending tasks")
-  - Verify your identity via email reply
-- **It's not instant.** Brokers have up to 30-45 days to process requests (varies by law). Some are faster.
-- **You'll need to repeat this.** Data brokers buy and sell data continuously. Running Eraser monthly keeps you off their lists.
-
-**The Pipeline view** in Eraser's web UI shows you exactly which brokers need manual attention. It's not fully automated, but it's free—and it does the tedious work of sending 750+ emails and tracking responses for you.
-
----
-
-## How It Compares
-
-| Service | Price | Brokers | Open Source |
-|---------|-------|---------|-------------|
-| **Eraser** | Free | 750+ | Yes |
-| Incogni | $77/year | 180+ | No |
-| DeleteMe | $129/year | 750+ | No |
-| Privacy Duck | $500+/year | 500+ | No |
-
----
-
-## Contributing
-
-Contributions are welcome. The most helpful things:
-
-- **Adding brokers** — The database at `data/brokers.yaml` can always use more entries
-- **Template improvements** — Better wording for removal requests
-- **Bug fixes** — Found something broken? PRs welcome
-- **Documentation** — Typos, clarifications, better examples
-
----
-
-## Project Structure
-
-```
-eraser/
-├── cmd/eraser/main.go       # CLI entry point
-├── internal/
-│   ├── broker/              # Broker loading and filtering
-│   ├── config/              # Configuration handling
-│   ├── email/               # SMTP, SendGrid, Resend senders
-│   ├── history/             # SQLite request tracking
-│   ├── template/            # Email template rendering
-│   └── web/                 # Web UI server and handlers
-├── data/brokers.yaml        # 750+ broker database
-└── config.example.yaml      # Example configuration
-```
-
----
-
-## License
-
-MIT — do whatever you want with it.
-
----
-
-## Disclaimer
-
-This tool sends legitimate data removal requests based on privacy laws. It's not legal advice. Not all brokers are required to comply with all requests, and response times vary. But it works, and it's free.
+Cette version française est dérivée de [digisamroc/eraser](https://github.com/digisamroc/eraser). Le [README du projet d’origine](https://github.com/digisamroc/eraser/blob/ff6cd50e84dfca809a2e08c18b9358a7b3e2e448/README.md#license) indique une licence MIT. Les sources de données complémentaires ont leurs propres conditions de réutilisation. Consultez [la provenance des fiches](ANNOTATIONS.md) et [la liste des sources comparées](VERSION-FR.md#comparer-les-sources).

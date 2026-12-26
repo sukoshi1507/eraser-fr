@@ -123,7 +123,7 @@ func (e *Engine) Render(templateName string, profile config.Profile, b broker.Br
 func (e *Engine) getSubject(templateName, brokerName string) string {
 	switch templateName {
 	case "gdpr":
-		return fmt.Sprintf("GDPR Data Erasure Request - Article 17 Right to Erasure")
+		return "RGPD – Opposition à la prospection et demande d’effacement (articles 21 et 17)"
 	case "ccpa":
 		return fmt.Sprintf("CCPA Data Deletion Request - Right to Delete Personal Information")
 	default:
