@@ -33,7 +33,18 @@ Ouvrez [http://localhost:8080](http://localhost:8080). Le serveur écoute sur `1
 3. Si la procédure reste incertaine, consultez les [brouillons de demande d’information](http://localhost:8080/brouillons). Ils demandent comment exercer vos droits, sans solliciter de recherche nominative ni d’effacement immédiat.
 4. Si vous choisissez d’envoyer depuis l’interface française, configurez la messagerie et confirmez chaque message individuellement. L’[historique](http://localhost:8080/#suivi) suit les tentatives d’envoi des demandes d’effacement. Les quatre demandes d’information ont leur propre suivi dans **Brouillons**.
 
-Un courriel envoyé ne confirme pas la suppression des données. Les démarches réalisées sur un site externe restent à suivre auprès de l’organisme.
+Un courriel envoyé ne confirme pas la suppression des données.
+
+## Après l’envoi
+
+La page [Suivi](http://localhost:8080/suivi) reprend chaque demande RGPD envoyée depuis Eraser, y compris celles déjà présentes dans l’historique. Pour une démarche faite sur un site externe, ouvrez la fiche de l’organisme et choisissez **Suivre cette démarche**.
+
+- **Échéance** : un mois à compter de l’envoi, ou trois mois si l’organisme annonce une prolongation.
+- **Réponse reçue** : collez le texte. Eraser propose une lecture en français ou en anglais, que vous confirmez ou corrigez.
+- **Courrier adapté** : relance, réponse à une demande de pièce d’identité, d’informations ou de formulaire, demande de motifs, puis dernier courrier avant plainte. Chaque texte est modifiable, en français ou en anglais.
+- **Plainte** : la chronologie se télécharge en texte pour préparer une [plainte à la CNIL](https://www.cnil.fr/fr/plaintes).
+
+**Rien ne part sans votre action.** La commande `./eraser suivi` affiche les échéances dans le terminal.
 
 ## Brouillons et exports
 
@@ -57,7 +68,7 @@ Pour le ZIP protégé, saisissez deux fois une phrase de passe de 12 à 256 cara
 | Emplacement par défaut | Contenu |
 | --- | --- |
 | `~/.eraser/config.yaml` | Profil et paramètres de messagerie, dont le mot de passe d’application en clair si configuré |
-| `~/.eraser/history.db` | Base SQLite contenant l’historique, les brouillons modifiés et la signature en clair |
+| `~/.eraser/history.db` | Base SQLite contenant l’historique, le suivi, les réponses collées, les brouillons modifiés et la signature en clair |
 | `~/.eraser/pending_job.json` | État d’un éventuel envoi groupé interrompu |
 
 Le chiffrement protège uniquement l’archive choisie. Gardez les fichiers locaux, les exports et les captures contenant des données personnelles hors de votre dépôt Git. Pour partager un exemple de configuration, utilisez [config.example.yaml](config.example.yaml).
@@ -96,6 +107,6 @@ Pour tester aussi le rendu PDF avec Chrome ou Chromium, lancez `ERASER_TEST_PDF=
 
 ## Origine et licences
 
-Eraser est distribué sous [licence MIT](LICENSE). Cette version française est dérivée de [digisamroc/eraser](https://github.com/digisamroc/eraser). Le [README du projet d’origine](https://github.com/digisamroc/eraser/blob/ff6cd50e84dfca809a2e08c18b9358a7b3e2e448/README.md#license) indique une licence MIT.
+Eraser est distribué sous [licence MIT](LICENSE). Cette version française est dérivée de [digisamroc/eraser](https://github.com/digisamroc/eraser). Le [README du projet d’origine](https://github.com/digisamroc/eraser/blob/ff6cd50e84dfca809a2e08c18b9358a7b3e2e448/README.md#license) indique une licence MIT. Le suivi après envoi s’inspire de [f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers), également sous licence MIT. Son fonctionnement a été réécrit en Go et adapté au RGPD.
 
 Cette licence ne couvre pas les données issues de sources tierces, qui gardent leurs propres conditions de réutilisation. Consultez [la provenance des fiches](ANNOTATIONS.md) et [la liste des sources comparées](VERSION-FR.md#comparer-les-sources).

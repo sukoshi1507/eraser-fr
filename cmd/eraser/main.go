@@ -17,6 +17,7 @@ import (
 	"github.com/eraser-privacy/eraser/internal/browser"
 	"github.com/eraser-privacy/eraser/internal/config"
 	"github.com/eraser-privacy/eraser/internal/email"
+	"github.com/eraser-privacy/eraser/internal/followup"
 	"github.com/eraser-privacy/eraser/internal/history"
 	"github.com/eraser-privacy/eraser/internal/inbox"
 	"github.com/eraser-privacy/eraser/internal/template"
@@ -68,6 +69,7 @@ send via Gmail SMTP.`,
 	rootCmd.AddCommand(serveCmd())
 	rootCmd.AddCommand(listBrokersCmd())
 	rootCmd.AddCommand(statusCmd())
+	rootCmd.AddCommand(suiviCmd())
 	rootCmd.AddCommand(addBrokerCmd())
 	rootCmd.AddCommand(monitorCmd())
 	rootCmd.AddCommand(pipelineCmd())
@@ -133,6 +135,50 @@ func statusCmd() *cobra.Command {
 	cmd.Flags().IntVar(&limit, "limit", 20, "Number of recent requests to show")
 
 	return cmd
+}
+
+func suiviCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "suivi",
+		Short: "Show follow-ups, deadlines and next steps for GDPR requests",
+		Long:  "Affiche les démarches RGPD, leur échéance et la prochaine étape. Cette commande n'envoie rien.",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return runSuivi()
+		},
+	}
+}
+
+func runSuivi() error {
+	store, err := history.NewStore(history.DefaultDBPath())
+	if err != nil {
+		return fmt.Errorf("failed to open history: %w", err)
+	}
+	defer store.Close()
+
+	cases, err := store.Cases()
+	if err != nil {
+		return fmt.Errorf("failed to read follow-ups: %w", err)
+	}
+	if len(cases) == 0 {
+		fmt.Println("Aucune démarche suivie.")
+		return nil
+	}
+	actions := 0
+	for _, c := range cases {
+		step := followup.Next(c.Status, time.Now())
+		mark, label := " ", step.Label
+		if c.Pending != "" {
+			label = "Envoi à vérifier"
+		}
+		if step.Action || c.Pending != "" {
+			mark = "!"
+			actions++
+		}
+		fmt.Printf("%s %-32s échéance %s  %s → %s\n", mark, c.BrokerName, c.DueAt.Format("02/01/2006"), c.State.Label(), label)
+	}
+	fmt.Printf("\n%d démarche(s), %d à traiter. Détail : eraser serve, puis http://localhost:8080/suivi\n", len(cases), actions)
+	return nil
 }
 
 func addBrokerCmd() *cobra.Command {

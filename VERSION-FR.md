@@ -17,6 +17,16 @@ Pour les autres organismes, vérifier la procédure et l’adresse auprès de l�
 
 Sans profil, l’aperçu utilise des champs à remplacer. La configuration Gmail est facultative. Le fichier local `~/.eraser/config.yaml` contient le mot de passe d’application en clair. L’historique retrace les tentatives SMTP, pas les démarches externes. Le bouton d’envoi de l’interface française demande confirmation pour un seul destinataire. La commande `send` et l’interface classique en anglais conservent leurs fonctions d’envoi groupé. Pour simuler en ligne de commande, utiliser `./eraser send --dry-run`.
 
+## Suivre les réponses et relancer
+
+La page [Suivi](http://localhost:8080/suivi) concerne les demandes envoyées avec le modèle RGPD et les démarches externes notées à la main. Les demandes CCPA et génériques n’y figurent pas, car elles relèvent d’autres délais. Un seul suivi reste ouvert par organisme. Une seconde demande ne prolonge pas l’échéance, sauf si la première n’a pas été distribuée.
+
+Eraser calcule l’échéance depuis la date d’envoi, faute de connaître la date de réception. Après une relance ou une réponse, il attend 14 jours avant de proposer la suite, et 7 jours après le dernier courrier. Ces deux durées sont des choix pratiques, pas des délais légaux.
+
+La lecture d’une réponse repose sur des formules courantes et peut se tromper. Elle est donc toujours soumise à votre confirmation. Une désinscription ne clôt pas la demande d’effacement. Eraser n’ouvre aucun lien de confirmation. Si la lecture de la boîte de réception est active, la dernière réponse trouvée est proposée dans la fiche.
+
+Un envoi interrompu bloque les courriers suivants jusqu’à votre vérification dans les messages envoyés. **Je l’ai envoyé moi-même** note un courrier parti depuis une autre messagerie. Les réponses collées et les courriers sont conservés en clair dans la base SQLite locale. **Exporter en CSV** produit un tableau sans le contenu des échanges.
+
 ## Comparer les sources
 
 Le rapport facultatif `tmp/comparaison.csv` est relu à chaque ouverture de l’annuaire. Les rapprochements se font par hôte ou par nom normalisé. Les correspondances ambiguës sont laissées de côté dans l’interface. Cet export de comparaison est indépendant des décisions datées de l’audit. Le régénérer après correction du YAML peut modifier les écarts. Aucun courriel externe n’est importé.

@@ -138,6 +138,7 @@ func (s *Store) migrate() error {
 	// These must run before the index creation below
 	s.db.Exec(`ALTER TABLE removal_requests ADD COLUMN pipeline_status TEXT DEFAULT 'email_sent'`)
 	s.db.Exec(`ALTER TABLE pending_tasks ADD COLUMN opened_at DATETIME`)
+	s.db.Exec(`ALTER TABLE broker_responses ADD COLUMN email_body TEXT`)
 
 	query := `
 	-- Procedure inquiries must never count as erasure requests or enter batch jobs.
@@ -183,6 +184,7 @@ func (s *Store) migrate() error {
 		response_type TEXT NOT NULL,
 		email_from TEXT,
 		email_subject TEXT,
+		email_body TEXT,
 		form_url TEXT,
 		confirm_url TEXT,
 		confidence REAL,
@@ -220,6 +222,10 @@ func (s *Store) migrate() error {
 	_, err := s.db.Exec(query)
 	if err != nil {
 		return fmt.Errorf("failed to migrate database: %w", err)
+	}
+
+	if _, err = s.db.Exec(casesSchema); err != nil {
+		return fmt.Errorf("failed to create follow-up tables: %w", err)
 	}
 
 	return nil

@@ -1,0 +1,14 @@
+{{template "top" .}}
+<main class="cases">
+<small>APRÈS L’ENVOI</small>
+<div class="draft-heading"><h1>Mon suivi</h1>{{if .Cases}}<a href="/suivi.csv">Exporter en CSV ↓</a>{{end}}</div>
+<p>L’organisme dispose en principe d’un mois après réception pour vous répondre. Eraser compte ce délai depuis la date d’envoi et ne relance personne sans vous.</p>
+<div class="panel">
+<div class="bar"><strong>{{len .Cases}} démarche{{if ne (len .Cases) 1}}s{{end}}</strong><span>{{.Actions}} à traiter</span></div>
+{{range .Cases}}<article class="row"><div><strong>{{.BrokerName}}</strong>
+<span>{{.State.Label}} · {{if eq .Route "site"}}Démarche en ligne{{else}}Envoi{{end}} du {{.SentAt.Format "02/01/2006"}} · Échéance le {{.DueAt.Format "02/01/2006"}}</span></div>
+<b {{if .Step.Action}}class="due"{{end}}>{{if .Pending}}Envoi à vérifier{{else}}{{.Step.Label}}{{end}}</b><a class="open" href="/suivi/{{.ID}}" aria-label="Ouvrir le suivi de {{.BrokerName}}">Ouvrir →</a></article>
+{{else}}<article>Aucune démarche suivie. Une demande RGPD envoyée depuis Eraser apparaît ici. Pour une démarche en ligne, ouvrez la fiche de l’organisme dans l’<a href="/">annuaire</a>.</article>{{end}}
+</div>
+</main>
+{{template "bottom" .}}

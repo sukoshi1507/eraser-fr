@@ -121,3 +121,17 @@ details{margin:14px 0;font-size:.9rem}summary{cursor:pointer;color:var(--green)}
 .zip-protection form{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:0}
 .zip-protection label{flex:1 1 235px;min-width:0;font-weight:600}
 .zip-protection input{display:block;width:100%;margin-top:5px}
+.track{display:flex;flex-wrap:wrap;gap:12px;align-items:end;border-top:1px solid var(--line);margin:18px 0 0;padding-top:16px}
+#manual .track{margin:18px 0 0}
+.track label{flex:1 1 220px;font-size:.88rem;font-weight:600}
+.track input{display:block;margin-top:5px}
+.cases .row b{font-size:.88rem;white-space:nowrap}
+.cases .row a.open{margin-left:14px}
+.cases .due{color:#8b4a07}
+.editor select{display:block;width:100%}
+.editor input[type=radio]{width:auto}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{border-top:1px solid var(--line);padding:12px 0}
+.timeline pre{margin:10px 0 0}
+.case-page{display:grid;gap:22px;margin-top:22px}
+.case-page textarea.reply{min-height:140px}

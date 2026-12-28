@@ -25,6 +25,7 @@ if (el("directory")) {
   const entries = Array.from(el("catalog").children, node => node.dataset);
   const regions = {us:"États-Unis", global:"Monde", eu:"Europe"};
   const names = new Intl.DisplayNames(["fr"], {type:"region"});
+  const track = b => document.querySelectorAll(".trackBroker").forEach(field => { field.value = b.id; });
   const country = code => code === "EU" ? "Europe" : names.of(code);
   const date = value => value.split("-").reverse().join("/");
   const countries = [...new Set(entries.map(b => b.country).filter(c => c && c !== "FR" && c !== "EU"))];
@@ -83,6 +84,7 @@ if (el("directory")) {
             (b.http==="403" ? " · Lecture automatisée refusée, page à vérifier manuellement." : " · Page accessible, démarche non testée.");
           el("provenance").hidden = b.source === b.url;
           el("provenance").href = b.source;
+          track(b);
           el("manual").showModal();
         };
       } else {
@@ -120,6 +122,7 @@ if (el("directory")) {
   el("close").onclick = () => dialog.close();
   async function preview(b) {
     active = b;
+    track(b);
     el("name").textContent = b.name;
     el("inquiryLink").hidden = !b.inquiry;
     el("openInquiry").href = "/brouillons/"+encodeURIComponent(b.inquiry);
@@ -231,5 +234,18 @@ if (archiveForm) {
   archiveForm.addEventListener("submit", () => {
     // Clear the fields after the browser has captured the POST body.
     setTimeout(() => archiveForm.reset(), 0);
+  });
+}
+
+const letter = el("caseLetter");
+if (letter) {
+  el("copyLetter").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(letter.elements.body.value);
+      el("letterState").textContent = "Texte copié.";
+    } catch { el("letterState").textContent = "Copie impossible. Sélectionnez le texte manuellement."; }
+  });
+  letter.addEventListener("submit", event => {
+    if (event.submitter?.value === "send" && !confirm("Envoyer ce courrier à " + letter.elements.to.value + " ?")) event.preventDefault();
   });
 }

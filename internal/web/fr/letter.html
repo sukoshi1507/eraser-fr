@@ -1,0 +1,25 @@
+{{template "top" .}}
+{{$c := .Case}}
+<main>
+<small>COURRIER · RGPD</small>
+<h1>{{.Label}}</h1>
+<p>{{$c.BrokerName}} · <a href="/suivi/{{$c.ID}}">← Retour au suivi</a></p>
+<article class="panel editor">
+<div class="draft-language" role="group" aria-label="Langue du courrier">
+<a href="?lang=fr" lang="fr" {{if eq .Lang "fr"}}aria-current="true"{{end}}>Français</a>
+<a href="?lang=en" lang="en" {{if eq .Lang "en"}}aria-current="true"{{end}}>English</a></div>
+<p class="hint">Relisez le texte et adaptez-le à votre situation. Changer de langue remplace vos modifications.</p>
+<form id="caseLetter" method="post" action="/suivi/{{$c.ID}}/courrier?lang={{.Lang}}">{{template "token" .}}
+<input type="hidden" name="revision" value="{{$c.Revision}}"><input type="hidden" name="letter" value="{{.Letter}}">
+<label for="to">Destinataire</label><input id="to" type="email" name="to" required maxlength="254" value="{{$c.Email}}" placeholder="Adresse publiée par l’organisme">
+<label for="letterSubject">Objet</label><input id="letterSubject" lang="{{.Lang}}" name="subject" required maxlength="200" value="{{.Subject}}">
+<label for="letterBody">Message</label><textarea id="letterBody" lang="{{.Lang}}" name="body" required maxlength="14000" rows="18" spellcheck="true">{{print "\n"}}{{.Body}}</textarea>
+<div class="actions">
+{{if .From}}<button class="primary" name="action" value="send">Envoyer depuis {{.From}}</button>{{end}}
+<button type="button" id="copyLetter">Copier le texte</button>
+<button name="action" value="export">Télécharger (.eml)</button>
+<button name="action" value="mark">Je l’ai envoyé moi-même</button></div>
+<p id="letterState" role="status">Télécharger ou copier ne modifie pas le suivi.{{if not .From}} Pour envoyer depuis Eraser, <a href="/setup">configurez la messagerie</a>.{{end}}</p>
+</form></article>
+</main>
+{{template "bottom" .}}

@@ -1,0 +1,46 @@
+{{template "top" .}}
+{{$c := .Case}}
+<main>
+<small>SUIVI · RGPD</small>
+<h1>{{$c.BrokerName}}</h1>
+<p>{{if eq $c.Route "site"}}Démarche en ligne{{else}}Demande envoyée{{end}} le {{$c.SentAt.Format "02/01/2006"}} · Échéance le {{$c.DueAt.Format "02/01/2006"}} · <strong>{{$c.State.Label}}</strong></p>
+<p><a href="/suivi">← Toutes les démarches</a></p>
+<div class="case-page">
+<article class="panel editor">
+<small>PROCHAINE ÉTAPE</small>
+{{if $c.Pending}}
+<h2>Vérifier l’envoi</h2>
+<p>Le courrier « {{.PendingLabel}} » à {{$c.Email}} a été interrompu. Consultez vos messages envoyés avant de continuer.</p>
+<form method="post" action="/suivi/{{$c.ID}}/resultat">{{template "token" .}}<input type="hidden" name="revision" value="{{$c.Revision}}">
+<div class="actions"><button name="sent" value="yes">Il est bien parti</button><button name="sent" value="no">Il n’est pas parti</button></div></form>
+{{else}}
+<h2>{{.Step.Label}}</h2>
+{{with .Advice}}<p>{{.}}</p>{{end}}
+{{if .Step.Letter}}<div class="actions"><a class="primary" href="/suivi/{{$c.ID}}/courrier">Préparer le courrier →</a></div>{{end}}
+{{if .Step.Complaint}}<p>Vous pouvez saisir l’autorité de protection des données si la réponse ne vous satisfait pas ou si le délai est dépassé. En France, <a target="_blank" rel="noreferrer" href="https://www.cnil.fr/fr/plaintes">adressez une plainte à la CNIL ↗</a>. Ailleurs dans l’Espace économique européen, <a target="_blank" rel="noreferrer" href="https://www.edpb.europa.eu/about-edpb/our-members_en">trouvez votre autorité ↗</a>.</p>{{end}}
+<p><a href="/suivi/{{$c.ID}}/dossier.txt">Télécharger la chronologie (.txt)</a></p>
+{{end}}
+</article>
+{{if not $c.Pending}}
+<article class="panel editor">
+<small>RÉPONSE REÇUE</small>
+{{if .Reading}}
+<h2>Vérifiez la lecture</h2>
+{{if .Reading.Quote}}<p>Lecture proposée d’après cette phrase : « {{.Reading.Quote}} »</p>{{else}}<p class="hint">Aucune formule reconnue. Choisissez ce que dit la réponse.</p>{{end}}
+{{else}}<h2>L’organisme a répondu ?</h2>
+<p>{{if .Detected}}Une réponse a été trouvée dans votre boîte. Relisez-la avant de l’analyser.{{else}}Collez le texte du message. L’analyse se fait sur cet appareil.{{end}}</p>{{end}}
+<form method="post" action="/suivi/{{$c.ID}}/reponse">{{template "token" .}}<input type="hidden" name="revision" value="{{$c.Revision}}">
+<label for="reply">Réponse de l’organisme</label>
+<textarea class="reply" id="reply" name="text" maxlength="20000" rows="7">{{print "\n"}}{{.Text}}</textarea>
+{{if .Reading}}
+<label for="kind">Ce que dit la réponse</label>
+<select id="kind" name="kind" required><option value="">À choisir</option>{{range .Choices}}<option value="{{.Kind}}" {{if eq .Kind $.Reading.Kind}}selected{{end}}>{{.Label}}</option>{{end}}</select>
+<div class="actions"><button class="primary" name="action" value="save">Enregistrer</button><button name="action" value="read" formnovalidate>Analyser à nouveau</button></div>
+{{else}}<div class="actions"><button class="primary" name="action" value="read">Analyser</button></div>{{end}}
+</form></article>
+{{end}}
+<article class="panel editor"><small>CHRONOLOGIE</small>
+<ul class="timeline">{{range .Events}}<li><strong>{{.At.Format "02/01/2006"}}</strong> · {{.Label}}{{if .Text}}<details><summary>Lire le texte</summary><pre>{{.Text}}</pre></details>{{end}}</li>{{end}}</ul></article>
+</div>
+</main>
+{{template "bottom" .}}

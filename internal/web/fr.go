@@ -11,6 +11,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"time"
 
 	catalog "github.com/eraser-privacy/eraser/data"
 	"github.com/eraser-privacy/eraser/internal/config"
@@ -124,11 +125,15 @@ func (s *Server) handleFrance(w http.ResponseWriter, r *http.Request) {
 			inquiries[id] = draft.ID
 		}
 	}
-	data := map[string]interface{}{"Inquiries": inquiries, "Manual": manual, "Regional": regional, "Audit": catalog.Audit, "Unresolved": unresolved, "Europe": catalog.Europe, "List": list, "Refs": refs, "Matched": matched, "Conflicts": conflicts, "Sent": sent}
+	data := map[string]interface{}{"Inquiries": inquiries, "Manual": manual, "Regional": regional, "Audit": catalog.Audit, "Unresolved": unresolved, "Europe": catalog.Europe, "List": list, "Refs": refs, "Matched": matched, "Conflicts": conflicts, "Sent": sent, "Actions": 0, "Today": time.Now().Format(time.DateOnly)}
 	if s.historyStore != nil {
 		records, err := s.historyStore.GetRecentRequests(100)
 		data["History"] = records
 		data["HistoryError"] = err != nil
+		// The directory stays usable when follow-ups cannot be read.
+		if cases, err := s.historyStore.Cases(); err == nil {
+			data["Actions"] = pendingActions(cases, time.Now())
+		}
 	}
 	s.renderFrench(w, r, "index.html", data)
 }
