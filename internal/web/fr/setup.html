@@ -3,7 +3,7 @@
 {{if .Error}}<h1>Enregistrement impossible</h1><p>{{.Error}}</p>
 {{else if eq .Step "welcome"}}<h1>Envoi par Gmail</h1>
 <p>Vous pouvez consulter l’annuaire et copier les modèles sans compte. Pour envoyer depuis Eraser, préparez un mot de passe d’application Gmail.</p>
-<p>Le profil et le mot de passe d’application seront conservés en clair dans votre fichier de configuration local, accessible à votre compte.</p>
+<p>Le mot de passe d’application sera rangé dans le trousseau de votre système. S’il est indisponible, il restera en clair dans votre fichier de configuration local, comme votre profil.</p>
 {{if .Configured}}<p>Terminer cet assistant remplacera votre profil et votre messagerie. Un changement d’adresse réinitialisera la réception des réponses.</p>{{end}}
 <a class="primary" href="/setup/profile">Commencer</a>
 {{else if eq .Step "profile"}}<h1>Votre identité</h1>
@@ -25,7 +25,8 @@
 <p>Le test facultatif envoie un courriel uniquement à {{.Profile.Email}}.</p>
 <button id="test">Envoyer le test</button><p role="status" id="result"></p>
 <form method="post" action="/setup/complete">{{template "token" .}}<button class="primary">Enregistrer la configuration</button></form><a href="/setup/email">Modifier la messagerie</a>
-{{else}}<h1>Configuration terminée</h1><p>Le modèle RGPD est sélectionné. Aucune demande d’effacement n’a été envoyée.</p>{{end}}
+{{else}}<h1>Configuration terminée</h1><p>Le modèle RGPD est sélectionné. Aucune demande d’effacement n’a été envoyée.</p>
+<p>{{if .Keychain}}Votre mot de passe est dans le trousseau du système.{{else}}Le trousseau du système est indisponible. Votre mot de passe est en clair dans le fichier de configuration local.{{end}}</p>{{end}}
 <p><a href="/">Retour à l’annuaire</a></p></article></main>
 {{template "bottom" .}}
 {{define "token"}}<input type="hidden" name="gorilla.csrf.Token" value="{{.Token}}">{{end}}

@@ -67,9 +67,12 @@ Pour le ZIP protégé, saisissez deux fois une phrase de passe de 12 à 256 cara
 
 | Emplacement par défaut | Contenu |
 | --- | --- |
-| `~/.eraser/config.yaml` | Profil et paramètres de messagerie, dont le mot de passe d’application en clair si configuré |
+| `~/.eraser/config.yaml` | Profil et paramètres de messagerie en clair |
+| Trousseau du système | Mots de passe de messagerie. Sans trousseau disponible, ils restent en clair dans `config.yaml` |
 | `~/.eraser/history.db` | Base SQLite contenant l’historique, le suivi, les réponses collées, les brouillons modifiés et la signature en clair |
 | `~/.eraser/pending_job.json` | État d’un éventuel envoi groupé interrompu |
+
+Si votre configuration contient déjà un mot de passe en clair, `./eraser trousseau` le déplace.
 
 Le chiffrement protège uniquement l’archive choisie. Gardez les fichiers locaux, les exports et les captures contenant des données personnelles hors de votre dépôt Git. Pour partager un exemple de configuration, utilisez [config.example.yaml](config.example.yaml).
 
@@ -77,7 +80,7 @@ L’interface avancée en anglais et la commande `send` proposent aussi des envo
 
 ## Annuaire et sources
 
-L’interface française réunit **957 fiches**, dont **195 fiches européennes** (France incluse) et **57 fiches classées en France**. Ce total comprend des annuaires, des prestataires publicitaires et des services de données professionnelles. Les 193 fiches ajoutées pour des démarches manuelles restent hors des listes de diffusion.
+L’interface française réunit **1 038 fiches**, dont **276 fiches européennes** (France incluse) et **73 fiches classées en France**. Ce total comprend des annuaires, des prestataires publicitaires et des services de données professionnelles. Les 274 fiches ajoutées pour des démarches manuelles restent hors des listes de diffusion.
 
 L’[audit documenté](ANNOTATIONS.md) porte sur 77 fiches dont les liens divergeaient entre les sources. Dix-huit ont fait l’objet d’un second contrôle. Sept restent à vérifier. Une page accessible ne garantit ni le fonctionnement du formulaire ni la prise en charge d’une demande.
 

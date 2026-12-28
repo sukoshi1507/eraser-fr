@@ -99,7 +99,7 @@ func TestFrenchJourney(t *testing.T) {
 	visit("/setup/email", nil, 200, "Messagerie")
 	visit("/setup/email", url.Values{"smtp_username": {"lea@example.org"}, "smtp_password": {"fictif"}, "smtp_host": {"smtp.gmail.com"}, "smtp_port": {"465"}, "smtp_tls": {"on"}}, 302, "")
 	visit("/setup/test", nil, 200, "Vérifier l’envoi")
-	visit("/setup/complete", url.Values{}, 200, "Configuration terminée")
+	visit("/setup/complete", url.Values{}, 200, "dans le trousseau")
 	cfg, err := config.Load(path)
 	if err != nil || cfg.Options.Template != "gdpr" {
 		t.Fatalf("config: %v", err)

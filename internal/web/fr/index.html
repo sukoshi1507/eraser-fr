@@ -45,7 +45,7 @@
 </main>
 <dialog id="manual" aria-labelledby="entryName"><form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
 <small id="market"></small><h2 id="entryName"></h2><p id="purpose"></p>
-<p id="destination"></p><a id="visit" class="primary" target="_blank" rel="noreferrer">Ouvrir le site ↗</a>
+<p id="destination"></p><p id="published"></p><a id="visit" class="primary" target="_blank" rel="noreferrer">Ouvrir le site ↗</a>
 <p id="check"></p><a id="provenance" target="_blank" rel="noreferrer">Voir la source ↗</a>
 <form class="track" method="post" action="/suivi">{{template "token" .}}<input type="hidden" name="broker" class="trackBroker">
 <label>Démarche faite sur leur site le <input type="date" name="date" required value="{{.Today}}" max="{{.Today}}"></label>
@@ -82,5 +82,5 @@
  data-checks="{{range .Checks}}{{.HTTP}}{{if .Browser}} (navigateur · {{.Browser}}){{end}} · {{.URL}}{{if and .Final (ne .URL .Final)}} → {{.Final}}{{end}}&#10;{{end}}"{{end}}{{end}}
  {{if $ref}}data-sources="{{range $ref.Sources}}{{.}} · {{end}}" data-conflict="{{$ref.Conflict}}" data-alternatives="{{range $ref.Alternatives}}{{.}}&#10;{{end}}"{{end}}></div>
 {{end}}</div>
-{{define "regional"}}data-url="{{.URL}}" data-country="{{.Country}}" data-region="eu" data-category="{{.Category}}" data-route="{{.Route}}" data-http="{{.HTTP}}" data-source="{{.Source}}" data-checked="{{.Checked}}"{{end}}
+{{define "regional"}}data-url="{{.URL}}" data-country="{{.Country}}" data-region="eu" data-category="{{.Category}}" data-route="{{.Route}}" data-http="{{.HTTP}}" data-source="{{.Source}}" data-checked="{{.Checked}}" data-published="{{.Contact}}"{{end}}
 {{template "bottom" .}}

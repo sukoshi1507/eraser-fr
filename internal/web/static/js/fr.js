@@ -79,6 +79,7 @@ if (el("directory")) {
             "Site ou mentions légales":"Aucun formulaire dédié confirmé. Recherchez le contact chargé des données sur le site."
           })[b.route];
           el("destination").textContent = b.url;
+          el("published").textContent = b.published ? "Contact publié · " + b.published : "";
           el("visit").href = b.url;
           el("check").textContent = "Contrôle du "+date(b.checked)+" · HTTP "+b.http+
             (b.http==="403" ? " · Lecture automatisée refusée, page à vérifier manuellement." : " · Page accessible, démarche non testée.");

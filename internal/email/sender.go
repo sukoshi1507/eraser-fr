@@ -29,6 +29,9 @@ type Sender interface {
 
 func NewSender(cfg config.EmailConfig) (Sender, error) {
 	if cfg.Provider == "" || cfg.Provider == "smtp" {
+		if cfg.SMTP.InKeychain && cfg.SMTP.Password == "" {
+			return nil, fmt.Errorf("mail password unavailable: unlock the system keychain and restart Eraser")
+		}
 		return NewSMTPSender(cfg.SMTP, cfg.From), nil
 	}
 	return nil, fmt.Errorf("unknown email provider: %s (only smtp is supported)", cfg.Provider)

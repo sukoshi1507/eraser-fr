@@ -2,6 +2,7 @@ package data
 
 import (
 	"github.com/eraser-privacy/eraser/internal/broker"
+	"github.com/eraser-privacy/eraser/internal/email"
 	"net/url"
 	"testing"
 )
@@ -24,6 +25,9 @@ func TestCatalogue(t *testing.T) {
 		checkURL(e.Source)
 		if seen[e.ID] || links[e.URL] || e.ID == "" || e.Name == "" || len(e.Country) != 2 || e.Checked == "" || (e.HTTP != 200 && e.HTTP != 403) {
 			t.Errorf("fiche invalide %s", e.ID)
+		}
+		if e.Contact != "" && email.ValidateEmail(e.Contact) != nil {
+			t.Errorf("contact invalide %s", e.ID)
 		}
 		seen[e.ID] = true
 		links[e.URL] = true

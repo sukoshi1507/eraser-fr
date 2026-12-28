@@ -2,28 +2,34 @@
 
 ## Périmètre
 
-L’interface française affiche 957 fiches. La base initiale comporte 764 entrées. Le catalogue européen en comporte 195, dont deux déjà présentes dans la base initiale (AudienceRate et Emailmovers). Le rapprochement explicite empêche de les compter deux fois. Criteo et PagesBlanches, autrefois inscrits directement dans la page, font partie des 195. La hausse nette par rapport à la première interface française est donc de 191 fiches.
+L’interface française affiche 1 038 fiches. La base initiale comporte 764 entrées. Le catalogue européen en comporte 276, dont deux déjà présentes dans la base initiale (AudienceRate et Emailmovers). Le rapprochement explicite empêche de les compter deux fois. Criteo et PagesBlanches, autrefois inscrits directement dans la page, font partie des 276. La hausse nette par rapport à la première interface française est donc de 272 fiches.
 
 Le classement indique le marché ou le service local identifié. Il ne prouve ni le pays du siège, ni l’applicabilité du RGPD, ni la présence de données sur une personne. Des filiales d’un même groupe peuvent avoir des démarches distinctes. Les sociétés de prospection côtoient des annuaires, des prestataires publicitaires et des services de solvabilité. L’inclusion dans l’annuaire ne suffit pas à qualifier juridiquement un organisme de courtier.
 
 | Activité | France | Europe, France incluse |
 |---|---:|---:|
-| Prospection et fichiers marketing | 23 | 84 |
-| Données professionnelles | 18 | 54 |
-| Annuaires | 7 | 27 |
+| Prospection et fichiers marketing | 39 | 153 |
+| Données professionnelles | 18 | 59 |
+| Annuaires | 7 | 34 |
 | Publicité | 9 | 10 |
 | Solvabilité et évaluation du risque | 0 | 20 |
-| Total | 57 | 195 |
+| Total | 73 | 276 |
 
-Seize pays sont représentés, y compris le Royaume-Uni et la Suisse. Trois services sont classés à l’échelle européenne sans attribution nationale. Les 27 procédures dédiées comprennent aussi des demandes d’accès, des désabonnements et des retraits d’annuaire. Les 133 pages de confidentialité et 35 sites ou mentions légales sont des points de départ. Sur les 195 adresses, 190 ont répondu HTTP 200 et cinq ont refusé la lecture automatisée (Infonet, Pappers, Verif, PagesBlanches et 192.com).
+Dix-huit pays sont représentés, y compris le Royaume-Uni et la Suisse. Trois services sont classés à l’échelle européenne sans attribution nationale. Les 36 procédures dédiées comprennent aussi des demandes d’accès, des désabonnements et des retraits d’annuaire. Les 182 pages de confidentialité et 58 sites ou mentions légales sont des points de départ. Sur les 276 adresses, 269 ont répondu HTTP 200 et sept ont refusé la lecture automatisée (Infonet, Pappers, Verif, PagesBlanches, 192.com, Moneyhouse et Firmen-Radar).
 
 ## Provenance et maintenance
 
 - [europe.json](data/europe.json) contient les sources et les liens publics retenus. Les pistes viennent notamment de [Datenanfragen, sous CC0](https://github.com/datenanfragen/data/tree/188698cab26841d712b87f87e492c5aeab623bfe), du [registre britannique NoDossier](https://nodossier.com/brokers) et des sites des organismes. Le champ `source` pointe sur une référence de départ ou sur la procédure elle-même. La réponse HTTP concerne `url`.
-- Les identifiants sont stables. Utiliser `existing` pour faire le lien avec un identifiant du [fichier historique](data/brokers.yaml). Une nouvelle fiche européenne sans ce champ reste hors de la liste de diffusion. Les 193 fiches manuelles sont propres à l’interface française. Elles ne sont pas comptées par la commande `list-brokers`.
+- Les identifiants sont stables. Utiliser `existing` pour faire le lien avec un identifiant du [fichier historique](data/brokers.yaml). Une nouvelle fiche européenne sans ce champ reste hors de la liste de diffusion. Les 274 fiches manuelles sont propres à l’interface française. Elles ne sont pas comptées par la commande `list-brokers`.
 - [audit.json](data/audit.json) conserve le résultat initial et les variantes dans l’ordre des vérifications. Le champ `evidence` signale un recoupement complémentaire. Les sites sources de la comparaison sont documentés dans le [guide](VERSION-FR.md). Leurs licences restent à prendre en compte avant toute redistribution.
 - [catalog.go](data/catalog.go) embarque les deux jeux de données dans le binaire. Après modification, exécuter `go test ./...` puis recompiler et redémarrer. Les tests contrôlent notamment les liens, les correspondances et l’exclusion des destinataires désactivés.
 - Exécuter `python scripts/rapports.py` pour reconstruire les trois exports dans `tmp/` depuis les données locales. Cette commande ne visite aucun site. Les 156 lignes de l’audit correspondent aux associations entre fiches et URL, dont trois réutilisations d’une même adresse.
+
+### Ajout du 28 décembre 2026
+
+81 fiches européennes viennent de la liste de [f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers), sous licence MIT. Les 83 candidates ont été comparées à notre annuaire par nom et par domaine. MV Group (Profilia) y figurait déjà. Iberinform a été écarté, car son site était indisponible.
+
+Chaque site a été relu, avec Chromium ou en extrayant le texte des PDF si nécessaire. Le champ `contact` est renseigné pour 71 fiches, uniquement quand l’adresse a été lue ce jour-là sur une page de l’organisme ou de son éditeur. Cinq adresses diffèrent de la liste d’origine : Clever Big Data, Legendmarketing, My Data Choices, Tagadamedia et The Wave. Hormis My Data Choices, il s’agit alors du contact général. Les dix autres fiches renvoient vers une page sans contact confirmé. Aucun message ni formulaire n’a été envoyé, la délivrabilité reste donc à vérifier. Ces contacts ne rejoignent jamais les envois groupés.
 
 ## Audit des 77 divergences
 

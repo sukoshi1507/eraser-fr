@@ -26,7 +26,7 @@ email:
     host: smtp.gmail.com
     port: 465
     username: john.doe@gmail.com
-    password: your-app-password  # Use app password, not your regular password!
+    password: your-app-password  # Use app password, not your regular password! Then run "eraser trousseau" to move it to the system keychain
     use_tls: true
 
   # SendGrid configuration (alternative to SMTP)

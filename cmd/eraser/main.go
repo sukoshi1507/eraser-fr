@@ -70,6 +70,7 @@ send via Gmail SMTP.`,
 	rootCmd.AddCommand(listBrokersCmd())
 	rootCmd.AddCommand(statusCmd())
 	rootCmd.AddCommand(suiviCmd())
+	rootCmd.AddCommand(trousseauCmd())
 	rootCmd.AddCommand(addBrokerCmd())
 	rootCmd.AddCommand(monitorCmd())
 	rootCmd.AddCommand(pipelineCmd())
@@ -147,6 +148,45 @@ func suiviCmd() *cobra.Command {
 			return runSuivi()
 		},
 	}
+}
+
+func trousseauCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "trousseau",
+		Short: "Move mail passwords from the config file to the system keychain",
+		Long:  "Déplace les mots de passe de messagerie du fichier de configuration vers le trousseau du système.",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return runTrousseau()
+		},
+	}
+}
+
+func runTrousseau() error {
+	path := resolveConfigPath()
+	cfg, err := config.Load(path)
+	if err != nil {
+		return fmt.Errorf("failed to load config: %w", err)
+	}
+	if err := config.Save(path, cfg); err != nil {
+		return fmt.Errorf("failed to save config: %w", err)
+	}
+	for _, p := range []struct {
+		name, password string
+		stored         bool
+	}{{"Envoi", cfg.Email.SMTP.Password, cfg.Email.SMTP.InKeychain}, {"Réception", cfg.Inbox.Password, cfg.Inbox.InKeychain}} {
+		switch {
+		case p.stored && p.password == "":
+			fmt.Printf("%s : trousseau illisible, rien n'a été modifié\n", p.name)
+		case p.stored:
+			fmt.Printf("%s : mot de passe dans le trousseau\n", p.name)
+		case p.password != "":
+			fmt.Printf("%s : mot de passe encore en clair dans %s\n", p.name, path)
+		default:
+			fmt.Printf("%s : aucun mot de passe\n", p.name)
+		}
+	}
+	return nil
 }
 
 func runSuivi() error {

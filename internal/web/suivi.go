@@ -117,7 +117,7 @@ func (s *Server) handleCaseTrack(w http.ResponseWriter, r *http.Request) {
 	} else {
 		for _, entry := range catalog.Europe {
 			if entry.ID == id {
-				name = entry.Name
+				name, contact = entry.Name, entry.Contact
 			}
 		}
 	}

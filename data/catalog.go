@@ -9,6 +9,7 @@ import (
 
 type Entry struct {
 	ID, Name, Country, Category, URL, Source, Route, Checked, Label string
+	Contact                                                         string // Read on the official page; never a bulk recipient.
 	Existing                                                        string // Original broker ID for an overlapping regional record.
 	HTTP                                                            int
 }

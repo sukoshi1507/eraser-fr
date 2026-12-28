@@ -1518,9 +1518,10 @@ func (s *Server) handleSetupComplete(w http.ResponseWriter, r *http.Request) {
 	s.clearSession(w, r)
 
 	data := map[string]interface{}{
-		"Title":   "Setup Complete",
-		"Step":    "complete",
-		"Profile": session.Profile,
+		"Title":    "Setup Complete",
+		"Step":     "complete",
+		"Profile":  session.Profile,
+		"Keychain": cfg.Email.SMTP.InKeychain,
 	}
 	s.renderFrench(w, r, "setup/complete.html", data)
 }

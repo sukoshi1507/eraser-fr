@@ -36,11 +36,12 @@ type Config struct {
 // InboxConfig holds IMAP settings for monitoring broker responses
 type InboxConfig struct {
 	Enabled       bool   `yaml:"enabled"`
-	Provider      string `yaml:"provider"`       // "gmail", "outlook", "imap"
-	Server        string `yaml:"server"`         // e.g., "imap.gmail.com"
-	Port          int    `yaml:"port"`           // e.g., 993
-	Email         string `yaml:"email"`          // Email address to monitor
-	Password      string `yaml:"password"`       // App password (not main password)
+	Provider      string `yaml:"provider"` // "gmail", "outlook", "imap"
+	Server        string `yaml:"server"`   // e.g., "imap.gmail.com"
+	Port          int    `yaml:"port"`     // e.g., 993
+	Email         string `yaml:"email"`    // Email address to monitor
+	Password      string `yaml:"password"` // App password (not main password)
+	InKeychain    bool   `yaml:"password_in_keychain,omitempty"`
 	Folder        string `yaml:"folder"`         // Folder to monitor (default: "INBOX")
 	AutoArchive   bool   `yaml:"auto_archive"`   // Automatically move processed emails to archive folder
 	ArchiveFolder string `yaml:"archive_folder"` // Folder to archive emails to (default: "Eraser")
@@ -83,6 +84,8 @@ type SMTPConfig struct {
 	Username string `yaml:"username"`
 	Password string `yaml:"password"`
 	UseTLS   bool   `yaml:"use_tls"`
+	// Set by Save when the password went to the system keychain.
+	InKeychain bool `yaml:"password_in_keychain,omitempty"`
 }
 
 type Options struct {
@@ -115,6 +118,8 @@ func Load(path string) (*Config, error) {
 	if err := yaml.Unmarshal(data, &cfg); err != nil {
 		return nil, fmt.Errorf("failed to parse config file: %w", err)
 	}
+
+	loadSecrets(&cfg)
 
 	if cfg.Options.Template == "" {
 		cfg.Options.Template = "gdpr"
@@ -153,11 +158,15 @@ func Save(path string, cfg *Config) error {
 		return fmt.Errorf("failed to create config directory: %w", err)
 	}
 
-	data, err := yaml.Marshal(cfg)
+	disk := storeSecrets(cfg)
+	data, err := yaml.Marshal(&disk)
 	if err != nil {
 		return fmt.Errorf("failed to serialize config: %w", err)
 	}
-	return os.WriteFile(path, data, 0600)
+	if err := os.WriteFile(path, data, 0600); err != nil {
+		return fmt.Errorf("failed to write config file: %w", err)
+	}
+	return nil
 }
 
 func (c *Config) Validate() error {
