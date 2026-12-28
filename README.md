@@ -112,4 +112,4 @@ Pour tester aussi le rendu PDF avec Chrome ou Chromium, lancez `ERASER_TEST_PDF=
 
 Eraser est distribué sous [licence MIT](LICENSE). Cette version française est dérivée de [digisamroc/eraser](https://github.com/digisamroc/eraser). Le [README du projet d’origine](https://github.com/digisamroc/eraser/blob/ff6cd50e84dfca809a2e08c18b9358a7b3e2e448/README.md#license) indique une licence MIT. Le suivi après envoi s’inspire de [f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers), également sous licence MIT. Son fonctionnement a été réécrit en Go et adapté au RGPD.
 
-Cette licence ne couvre pas les données issues de sources tierces, qui gardent leurs propres conditions de réutilisation. Consultez [la provenance des fiches](ANNOTATIONS.md) et [la liste des sources comparées](VERSION-FR.md#comparer-les-sources).
+Cette licence ne couvre pas les données issues de sources tierces. Une partie des liens est soumise à une licence **non commerciale** : consultez [les sources et licences des données](SOURCES.md) avant de les réutiliser. Consultez [la provenance des fiches](ANNOTATIONS.md) et [la liste des sources comparées](VERSION-FR.md#comparer-les-sources).

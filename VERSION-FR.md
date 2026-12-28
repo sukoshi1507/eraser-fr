@@ -41,7 +41,7 @@ Pour recréer le rapport avec Python 3 et PyYAML, cloner les sources manquantes 
 | [k7cfo](https://github.com/k7cfo/remove-your-data) | remove-your-data | Lignes avec URL directe dans references/brokers.md |
 | [stephenlthorn](https://github.com/stephenlthorn/auto-identity-remove) | auto-identity-remove | Rapport broker-health.json |
 
-Respecter les licences de chaque source, notamment CC BY-NC-SA 4.0 pour Optery et la liste de Yael Grauer.
+Respecter les licences de chaque source, notamment CC BY-NC-SA 4.0 pour Optery et la liste de Yael Grauer. Le détail des données reprises figure dans [Sources et licences](SOURCES.md).
 
 
 ## Contrôle des formulaires dynamiques
